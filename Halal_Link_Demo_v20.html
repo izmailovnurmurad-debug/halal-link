@@ -133,11 +133,11 @@ progress{width:100%;accent-color:var(--gold)}
 <section id="v-matchmakers" hidden>
 <h2>Matchmakers</h2>
 <p class="muted">These are invented examples to show what a profile would contain.</p>
-<div class="card"><h3>Example: Amina</h3><p>Russian, Turkmen. Works with families. Meets both sides separately first.</p><p class="muted">Checked by: video call and two references (planned)</p></div>
+<div class="card"><h3>Example: Amina</h3><p>English, Russian. Works with families. Meets both sides separately first.</p><p class="muted">Checked by: video call and two references (planned)</p></div>
 <div class="card"><h3>Example: Yusuf</h3><p>English, Turkish. Works with professionals living abroad.</p><p class="muted">Checked by: video call and two references (planned)</p></div>
 <h3>Proposals inbox (simulated)</h3>
 <p class="muted">When live, matchmakers will message the customer with proposals by location/language. Fictional examples:</p>
-<div class="card"><h3>Proposal · Amina ★4.9 (invented)</h3><p>Ashgabat · Russian/Turkmen · Medium scope · 6 weeks · flat fee $300</p><p class="muted">“I meet both families separately first, then arrange a wali-present introduction.”</p></div>
+<div class="card"><h3>Proposal · Amina ★4.9 (invented)</h3><p>London · English/Russian · Medium scope · 6 weeks · flat fee $300</p><p class="muted">“I meet both families separately first, then arrange a wali-present introduction.”</p></div>
 <div class="card"><h3>Proposal · Yusuf ★4.8 (invented)</h3><p>Remote · English/Turkish · Large scope · 3 months · flat fee $500</p><p class="muted">“For professionals abroad; family video meetings, imam involved at nikah stage.”</p></div>
 <div class="card"><h3>Fees during the pilot</h3><p>One flat fee, agreed in writing before the search starts. It pays for the matchmaker's work and cannot guarantee a marriage. Halal Link takes no cut during the pilot.</p></div>
 <h3>Are you a matchmaker?</h3>
@@ -192,7 +192,7 @@ $('listingdetails').innerHTML=[['Budget (flat fee)',budget],['Scope',scope],['Ti
 ['act-proposals'].forEach(id=>$(id).textContent='3');$('act-shortlisted').textContent='0';$('act-sent').textContent='0';$('act-interviewing').textContent='0';
 $('step2').className='';$('step3').className='';$('closebrief').textContent='Close brief';
 const props=[
-['Amina','★4.9','Russian, Turkmen · works with families in '+city,'I meet both families separately first, then arrange a wali-present introduction.'],
+['Amina','★4.9','English, Russian · works with families in '+city,'I meet both families separately first, then arrange a wali-present introduction.'],
 ['Yusuf','★4.8','English, Turkish · '+lang+' · remote / abroad','Family video meetings first; imam involved at the nikah stage.'],
 ['Maryam','★5.0','English, Russian · women and parents in '+city,'I speak with the woman and her wali first, and share no photo until both sides say yes.']];
 $('proposals').innerHTML=props.map(([name,rating,meta,quote])=>`<div class="proposal"><h4><span class="avatar">${name[0]}</span>${name} ${rating} <span class="muted">(invented example)</span></h4><p>${esc(meta)}</p><p class="muted">${esc(scope)} · ${esc(timeline)} · flat fee ${esc(budget)}</p><p>“${esc(quote)}”</p><div class="actions"><button class="btn sendbtn smallbtn" type="button" data-name="${name}">Send my brief to ${name} →</button><button class="btn secondary shortbtn smallbtn" type="button" data-name="${name}" aria-pressed="false">♡ Shortlist</button></div></div>`).join('');
