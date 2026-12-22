@@ -29,6 +29,14 @@ ol,ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px}
 .count div:first-child{min-width:0}.count b{font:1.4rem var(--serif);font-variant-numeric:tabular-nums}
 .count button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--fg);font-size:1.2rem;cursor:pointer}
 progress{width:100%;accent-color:var(--gold)}
+.btn.secondary{background:transparent;color:var(--fg);border:1px solid var(--gold)}
+.nextstep{border-top:2px solid var(--gold);margin-top:16px;padding-top:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:0;list-style:none}
+.steps li{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:.85rem;margin:0}
+.steps li.done{background:var(--green);color:var(--on);border-color:var(--green)}
+.proposal{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.proposal h4{margin:0 0 6px;font-family:var(--serif);font-size:1.05rem}
+.sent{border:1px solid var(--gold);border-radius:12px;padding:12px;background:var(--bg)}
 </style>
 <div class="wrap">
 <div class="brand">Halal Link</div>
@@ -70,7 +78,20 @@ progress{width:100%;accent-color:var(--gold)}
 <label class="check"><input type="checkbox" id="ok" required><span>The person getting married is 18 or older and agrees to this search.</span></label>
 <button class="btn">Create brief</button>
 </form>
-<div id="out" class="card" hidden><h3>Ready to send</h3><textarea id="text" rows="9" readonly aria-label="Your brief"></textarea><p></p><button class="btn" id="copy" type="button">Copy brief</button> <span id="said" role="status"></span></div>
+<div id="out" class="card" hidden>
+<ul class="steps"><li class="done">1 ✓ Brief created</li><li>2 Choose a matchmaker</li><li>3 Send your brief</li><li>4 Family introduction</li></ul>
+<h3 id="outtitle" tabindex="-1">✓ Your brief is ready — here is your next step</h3>
+<p>Your brief was <b>not sent anywhere yet</b> (this is a demo). Now choose a matchmaker below and send it to them, or copy it and send it yourself in a messaging app.</p>
+<textarea id="text" rows="9" readonly aria-label="Your brief"></textarea><p></p>
+<button class="btn secondary" id="copy" type="button">Copy brief</button> <span id="said" role="status"></span>
+<div class="nextstep" id="nextstep">
+<h3>Next step: matchmakers who can take your brief</h3>
+<p class="muted">Simulated proposals matched to your city, languages, budget and timeline. All people are invented examples — no real matchmaker receives anything.</p>
+<div id="proposals"></div>
+<div id="sentbox" class="sent" hidden></div>
+<p><a class="btn secondary" href="#matchmakers">See all matchmakers</a> <a href="#safety" style="color:inherit">Read safety rules first</a></p>
+</div>
+</div>
 </section>
 
 <section id="v-matchmakers" hidden>
@@ -117,12 +138,27 @@ function show(){let v=location.hash.slice(1);if(!views.includes(v))v='home';
 views.forEach(n=>$('v-'+n).hidden=n!==v);
 document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',show);show();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('f').addEventListener('submit',e=>{e.preventDefault();
 $('text').value=['Halal Link marriage brief',...[['Written by','who'],['Age','age'],['Man or woman','sex'],['City','city'],['Wali or family','wali'],['Languages','lang'],['Budget (flat fee)','budget'],['Scope','scope'],['Timeline','timeline'],['What matters','values'],['Deal-breakers','no']].map(([l,i])=>l+': '+($(i).value||'none')),'The person getting married agrees to this search.'].join('\n');
-$('said').textContent='';$('out').hidden=false;$('out').scrollIntoView()});
+$('said').textContent='';$('sentbox').hidden=true;
+const city=esc($('city').value||'your city'),lang=esc($('lang').value||'your languages'),budget=esc($('budget').value),scope=esc($('scope').value),timeline=esc($('timeline').value);
+const props=[
+['Amina','★4.9','Russian, Turkmen · works with families in '+city,'I meet both families separately first, then arrange a wali-present introduction.'],
+['Yusuf','★4.8','English, Turkish · '+lang+' · remote / abroad','Family video meetings first; imam involved at the nikah stage.'],
+['Maryam','★5.0','English, Russian · women and parents in '+city,'I speak with the woman and her wali first, and share no photo until both sides say yes.']];
+$('proposals').innerHTML=props.map(([name,rating,meta,quote],i)=>`<div class="proposal"><h4>Proposal · ${name} ${rating} <span class="muted">(invented example)</span></h4><p>${meta}</p><p class="muted">${scope} · ${timeline} · flat fee ${budget}</p><p class="muted">“${quote}”</p><button class="btn sendbtn" type="button" data-name="${name}">Send my brief to ${name} →</button></div>`).join('');
+document.querySelectorAll('.sendbtn').forEach(b=>b.onclick=()=>{
+$('sentbox').innerHTML=`<h3>✓ Brief sent to ${esc(b.dataset.name)} (simulated)</h3><p>In the real service, ${esc(b.dataset.name)} would now read your brief, talk with you and your wali/family, and reply with a plan and flat fee before any search starts. No photo or contact detail is shared until both sides say yes.</p><p><a class="btn" href="#safety">Next: read the safety rules</a> <a href="#example" style="color:inherit">See how an introduction works</a></p>`;
+$('sentbox').hidden=false;
+document.querySelectorAll('.sendbtn').forEach(x=>{x.disabled=true;x.textContent=x===b?'✓ Sent (simulated)':'Not chosen'});
+setTimeout(()=>$('sentbox').scrollIntoView({behavior:'smooth',block:'start'}),60);});
+$('out').hidden=false;$('text').scrollTop=0;
+setTimeout(()=>{$('out').scrollIntoView({behavior:'smooth',block:'start'});$('outtitle').focus({preventScroll:true})},60)});
 function copier(btn,box,msg){$(btn).onclick=()=>{const fail=()=>{$(box).select();$(msg).textContent='Text selected. Copy it from your menu.'};
 try{navigator.clipboard.writeText($(box).value).then(()=>$(msg).textContent='Copied',fail)}catch(e){fail()}}}
 copier('copy','text','said');copier('mcopy','mtext','msaid');
+$('copy').addEventListener('click',()=>setTimeout(()=>{if($('said').textContent==='Copied'){$('said').textContent='Copied ✓ Now choose a matchmaker below ↓';$('nextstep').scrollIntoView({behavior:'smooth',block:'start'})}},350));
 $('m').addEventListener('submit',e=>{e.preventDefault();
 $('mtext').value=['Halal Link matchmaker application',...[['Name','mname'],['City','mcity'],['Languages','mlang'],['Experience','mexp'],['Usual fee','mfee']].map(([l,i])=>l+': '+($(i).value||'to be agreed'))].join('\n');
 $('msaid').textContent='';$('mout').hidden=false;$('mout').scrollIntoView()});
