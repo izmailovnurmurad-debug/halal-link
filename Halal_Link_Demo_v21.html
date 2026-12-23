@@ -55,6 +55,13 @@ progress{width:100%;accent-color:var(--gold)}
 body{margin:0;padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!important}
 .btn:disabled{opacity:.55;cursor:default}h1:focus,h2:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.packages{display:grid;gap:10px;margin:12px 0}.package{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}.package.featured{border:2px solid var(--gold)}
+.pkghead{display:flex;justify-content:space-between;gap:12px;align-items:start}.pkgprice{font:1.35rem var(--serif);white-space:nowrap}.package ul{margin-bottom:8px}
+details{margin:10px 0}summary{cursor:pointer;font-weight:700;padding:6px 0}.package-option{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);font-weight:400;cursor:pointer}.package-option input{width:auto;margin:5px 0 0;flex:none}.package-option small{display:block;color:var(--muted);margin-top:3px}
+.paybox{border:2px solid var(--gold);border-radius:16px;padding:16px;background:var(--card);margin-top:14px}.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.orderline{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:7px 0}.orderline.total{font-weight:800;font-size:1.05rem}
+.error{color:#b42318;font-weight:700}.receipt{border:1px solid var(--gold);border-radius:12px;padding:12px;background:var(--bg);margin:12px 0}.checklist{list-style:none;padding:0}.checklist li{margin:4px 0}.checklist .todo{color:var(--muted)}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}legend{font-family:var(--serif);font-size:1.05rem;padding:0 6px}
+@media(max-width:480px){.paygrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -68,8 +75,8 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!imp
 <p>Tell us what matters for marriage. A real person searches and introduces, with respect and privacy.</p>
 <a class="btn" href="#brief">Write your brief</a><p></p><a href="#example" style="color:inherit">See an example first</a></div>
 <h2>How it works</h2>
-<ol><li>You, or a parent with you, write a short brief and set a budget, for example $100 or $300.</li><li>A matchmaker sends a proposal. Together you agree the work in <b>milestones</b> that add up to your budget.</li><li>You fund the budget into <b>escrow</b> (simulated in this demo). The money is held safely — the matchmaker does not receive it yet.</li><li>As each milestone is completed, you approve it and that part is released. If there is a problem, you can request changes or open a dispute and the money stays held.</li><li>Meetings happen with family present, never the two alone.</li></ol>
-<div class="card"><h3>Matchmakers come to the customer</h3><p>Post a brief with your budget. Rated matchmakers message you proposals matched by <b>location and language</b> — compare their plan, timeline and fee, then agree milestones and fund escrow together. Imams and mosques can become trusted partners later — partners, not gatekeepers.</p><a class="btn" href="#brief">Post a customer brief</a> <a href="#matchmakers" style="color:inherit">See proposals</a></div>
+<ol><li>You, or a parent with you, write a short brief and set a budget, for example $100 or $300.</li><li>Matchmakers offer <b>packages</b> — price, delivery time and exactly what is included — and send proposals for your brief. Choose a package, then agree the work in <b>milestones</b> that add up to the package price.</li><li>Tap <b>Fund into escrow</b> and continue to a <b>simulated card payment</b>. The money is held in escrow — the matchmaker does not receive it yet.</li><li>As each milestone is completed, you approve it and that part is released. If there is a problem, you can request changes or open a dispute and the money stays held.</li><li>Meetings happen with family present, never the two alone.</li></ol>
+<div class="card"><h3>Matchmakers come to the customer</h3><p>Post a brief with your budget. Rated matchmakers message you proposals matched by <b>location and language</b> — compare their packages, plan, timeline and price, then agree milestones and fund escrow by card together. Imams and mosques can become trusted partners later — partners, not gatekeepers.</p><a class="btn" href="#brief">Post a customer brief</a> <a href="#matchmakers" style="color:inherit">See matchmaker packages</a></div>
 <p class="muted">Later vision (not now): guided matching and family support after marriage — only after the matchmaker pilot proves families pay and matchmakers stay.</p>
 </section>
 
@@ -83,6 +90,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!imp
 <h2>Customer brief — post your marriage brief</h2>
 <p class="muted">Nothing is sent from this page. Copy the text and send it yourself to your matchmaker.</p>
 <form id="f" class="card">
+<p id="packagenote" class="sent" hidden></p>
 <label>Brief headline<input id="headline" placeholder="For example: Seeking a husband in London by February 2027"></label>
 <label>Who is writing?<select id="who"><option>I am looking for a spouse</option><option>I am a parent or wali</option></select></label>
 <label>Age of the person getting married<input id="age" type="number" min="18" max="99" required></label>
@@ -134,7 +142,7 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!imp
 </div>
 <div id="tab-escrow" hidden>
 <h3>Escrow &amp; milestones (simulated)</h3>
-<p class="muted">No real money moves in this demo. In the real service, a licensed payment partner would hold the funds in escrow. Halal Link takes no cut during the pilot; any payment-provider fee would be shown before you fund.</p>
+<p class="muted">No real money moves in this demo and the card checkout uses a test card only — never enter a real card here. In the real service, a licensed payment partner would take the card payment and hold the funds in escrow. Halal Link takes no cut during the pilot; any payment-provider fee would be shown before you fund.</p>
 <div id="escrowbox"></div>
 </div>
 <div id="tab-copytab" hidden>
@@ -148,30 +156,46 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!imp
 <section id="v-matchmakers" hidden>
 <h2>Matchmakers</h2>
 <p class="muted">These are invented examples to show what a profile would contain.</p>
-<div class="card"><h3>Example: Amina</h3><p>English, Russian. Works with families. Meets both sides separately first.</p><p class="muted">Checked by: video call and two references (planned)</p></div>
-<div class="card"><h3>Example: Yusuf</h3><p>English, Turkish. Works with professionals living abroad.</p><p class="muted">Checked by: video call and two references (planned)</p></div>
-<div class="card"><h3>Example: Maryam</h3><p>English, Russian. Works with women and their parents.</p><p class="muted">Checked by: video call and two references (planned)</p></div>
+<h3>Matchmaker packages</h3>
+<p>Like a service catalogue: each matchmaker creates packages showing the <b>price, delivery time and exactly what they offer</b>. Choose one to start a brief, or post your brief first and compare packages inside each proposal. Packages pay for the matchmaker's work — nobody can guarantee a marriage, and no photo or contact detail is shared until both sides say yes.</p>
+<div id="packages"></div>
 <h3>Proposals inbox (simulated)</h3>
 <p class="muted">When live, matchmakers will message the customer with proposals by location/language. Fictional examples:</p>
-<div class="card"><h3>Proposal · Amina ★4.9 (invented)</h3><p>London · English/Russian · Medium scope · 6 weeks · escrow budget $300</p><p class="muted">“I meet both families separately first, then arrange a wali-present introduction.”</p></div>
-<div class="card"><h3>Proposal · Yusuf ★4.8 (invented)</h3><p>Remote · English/Turkish · Large scope · 3 months · escrow budget $500</p><p class="muted">“For professionals abroad; family video meetings, imam involved at nikah stage.”</p></div>
-<div class="card"><h3>Proposal · Maryam ★5.0 (invented)</h3><p>Birmingham · English/Russian · Medium scope · 6 weeks · escrow budget $300</p><p class="muted">“I speak with the woman and her wali first, and share no photo until both sides say yes.”</p></div>
-<div class="card"><h3>Escrow &amp; milestones</h3><p>The customer funds the agreed budget (for example $100 or $300) into escrow. Customer and matchmaker agree milestones together before funding. Each part is released only when the customer approves that milestone; if they disagree, the money stays held while a dispute is reviewed. It pays for the matchmaker's work and cannot guarantee a marriage. Halal Link takes no cut during the pilot. Simulated in this demo — real escrow needs a licensed payment partner.</p></div>
+<div class="card"><h3>Proposal · Amina ★4.9 (invented)</h3><p>London · English/Russian · <b>Family Introduction package</b> · Medium scope · 6 weeks · $300 into escrow</p><p class="muted">“I meet both families separately first, then arrange a wali-present introduction.”</p></div>
+<div class="card"><h3>Proposal · Yusuf ★4.8 (invented)</h3><p>Remote · English/Turkish · <b>Full Cross-Border Support package</b> · Large scope · 3 months · $500 into escrow</p><p class="muted">“For professionals abroad; family video meetings, imam involved at nikah stage.”</p></div>
+<div class="card"><h3>Proposal · Maryam ★5.0 (invented)</h3><p>Birmingham · English/Russian · <b>Woman &amp; Wali Introduction package</b> · Medium scope · 6 weeks · $300 into escrow</p><p class="muted">“I speak with the woman and her wali first, and share no photo until both sides say yes.”</p></div>
+<div class="card"><h3>Escrow &amp; milestones</h3><p>The customer chooses a package and funds its price (for example $100 or $300) into escrow by card. Customer and matchmaker agree milestones together before funding. Each part is released only when the customer approves that milestone; if they disagree, the money stays held while a dispute is reviewed. It pays for the matchmaker's work and cannot guarantee a marriage. Halal Link takes no cut during the pilot. Simulated in this demo — real escrow needs a licensed payment partner.</p></div>
 <h3>Are you a matchmaker?</h3>
 <form id="m" class="card">
 <label>Your name<input id="mname" required></label>
 <label>City<input id="mcity" required></label>
 <label>Languages<input id="mlang" required></label>
 <label>Your experience<textarea id="mexp" rows="3" required placeholder="Years, communities you serve, how you work"></textarea></label>
-<label>The fee you usually ask<input id="mfee"></label>
-<button class="btn">Create application</button>
+<h3>Create your packages</h3>
+<p class="muted">Offer up to three packages, like a service catalogue. For each one, say the price, delivery time and exactly what you will do. Customers fund the package price into escrow and release it by milestones you agree together.</p>
+<fieldset><legend>Package 1 — Essential</legend>
+<label>Package name<input id="mp1name" required placeholder="For example: Essential introduction"></label>
+<div class="paygrid"><label>Price ($)<input id="mp1price" type="number" min="1" step="1" required placeholder="100"></label><label>Delivery time<input id="mp1delivery" required placeholder="2 weeks"></label></div>
+<label>What is included?<textarea id="mp1includes" rows="3" required placeholder="One item per line: family consultation; up to 3 candidate profiles; 1 wali-present introduction"></textarea></label>
+<label>Introductions / meetings included<input id="mp1meetings" placeholder="Up to 3 profiles, 1 family introduction"></label></fieldset>
+<fieldset><legend>Package 2 — Standard</legend>
+<label>Package name<input id="mp2name" placeholder="For example: Family introduction"></label>
+<div class="paygrid"><label>Price ($)<input id="mp2price" type="number" min="1" step="1" placeholder="300"></label><label>Delivery time<input id="mp2delivery" placeholder="6 weeks"></label></div>
+<label>What is included?<textarea id="mp2includes" rows="3" placeholder="One item per line: separate family calls; up to 5 profiles; up to 2 introductions; wali meeting arranged"></textarea></label>
+<label>Introductions / meetings included<input id="mp2meetings" placeholder="Up to 5 profiles, 2 introductions"></label></fieldset>
+<fieldset><legend>Package 3 — Premium (optional)</legend>
+<label>Package name<input id="mp3name" placeholder="For example: Full family support"></label>
+<div class="paygrid"><label>Price ($)<input id="mp3price" type="number" min="1" step="1" placeholder="500"></label><label>Delivery time<input id="mp3delivery" placeholder="3 months"></label></div>
+<label>What is included?<textarea id="mp3includes" rows="3" placeholder="One item per line: up to 8 profiles; up to 3 family meetings; support through engagement discussions"></textarea></label>
+<label>Introductions / meetings included<input id="mp3meetings" placeholder="Up to 8 profiles, 3 family meetings"></label></fieldset>
+<button class="btn">Create application &amp; packages</button>
 </form>
-<div id="mout" class="card" hidden><textarea id="mtext" rows="7" readonly aria-label="Your application"></textarea><p></p><button class="btn" id="mcopy" type="button">Copy application</button> <span id="msaid" role="status"></span></div>
+<div id="mout" class="card" hidden><h3>Your packages (preview)</h3><div id="mpackages"></div><textarea id="mtext" rows="12" readonly aria-label="Your application"></textarea><p></p><button class="btn" id="mcopy" type="button">Copy application</button> <span id="msaid" role="status"></span></div>
 </section>
 
 <section id="v-safety" hidden>
 <h2>Safety and family</h2>
-<div class="card"><ul><li>Adults only, and only with their own consent.</li><li>No photo or contact detail is shared until both say yes.</li><li>No private one-to-one meetings. A mahram or family member is present.</li><li>Messages between the two include a family member.</li><li>A woman's wali is involved from the start.</li><li>Nobody is pressured. Both the man and the woman can say no.</li><li>Halal Link does not perform the nikah. Mahr and the contract are arranged by the families with an imam.</li><li>Never send money to a match, and never pay a matchmaker outside escrow. Report any such request.</li><li>Escrow protects both sides: the customer funds first, the matchmaker is paid milestone by milestone after approval, and disputed money stays held until resolved.</li><li>You can ask for your brief to be deleted at any time.</li></ul></div>
+<div class="card"><ul><li>Adults only, and only with their own consent.</li><li>No photo or contact detail is shared until both say yes.</li><li>No private one-to-one meetings. A mahram or family member is present.</li><li>Messages between the two include a family member.</li><li>A woman's wali is involved from the start.</li><li>Nobody is pressured. Both the man and the woman can say no.</li><li>Halal Link does not perform the nikah. Mahr and the contract are arranged by the families with an imam.</li><li>Never send money to a match, and never pay a matchmaker outside escrow. Card payment happens only inside the Halal Link checkout — never through a payment link a matchmaker sends you. Report any such request.</li><li>Escrow protects both sides: the customer funds first, the matchmaker is paid milestone by milestone after approval, and disputed money stays held until resolved.</li><li>You can ask for your brief to be deleted at any time.</li></ul></div>
 <p class="muted">These are pilot rules. Formal ID and background checks are not in place yet, so families should check for themselves too.</p>
 <div class="card"><h3>Sharia review: not done yet</h3><p>These rules are a draft. Scholars differ on some points. For example, the Hanafi school allows an adult woman to marry without a wali under conditions, while the majority require one. Ask a trusted imam to check this page before real families use it.</p></div>
 </section>
@@ -193,28 +217,59 @@ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('ari
 addEventListener('hashchange',()=>{show();const h=document.querySelector('section:not([hidden]) :is(h1,h2)');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});show();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const makers=[
-{name:'Amina',rating:'★4.9',city:'London',langs:['English','Russian'],quote:'I meet both families separately first, then arrange a wali-present introduction.'},
-{name:'Yusuf',rating:'★4.8',city:'Remote',langs:['English','Turkish'],quote:'Family video meetings first; imam involved at the nikah stage.'},
-{name:'Maryam',rating:'★5.0',city:'Birmingham',langs:['English','Russian'],quote:'I speak with the woman and her wali first, and share no photo until both sides say yes.'}];
+{name:'Amina',rating:'★4.9',city:'London',langs:['English','Russian'],about:'Works with families. Meets both sides separately first.',quote:'I meet both families separately first, then arrange a wali-present introduction.',packages:[
+{name:'Essential Introduction',price:100,delivery:'2 weeks',tier:0,includes:['Family consultation call','Up to 3 candidate profiles','1 wali-present introduction','Feedback call after the introduction']},
+{name:'Family Introduction',price:300,delivery:'6 weeks',tier:1,includes:['Separate calls with both families','Up to 5 candidate profiles','Up to 2 introductions','Wali / family meeting arranged','Weekly progress updates']},
+{name:'Full Family Support',price:500,delivery:'3 months',tier:2,includes:['Separate calls with both families','Up to 8 candidate profiles','Up to 3 introductions and family meetings','Support through engagement discussions','Priority progress updates']}]},
+{name:'Yusuf',rating:'★4.8',city:'Remote',langs:['English','Turkish'],about:'Works with professionals living abroad.',quote:'Family video meetings first; imam involved at the nikah stage.',packages:[
+{name:'Remote Shortlist',price:100,delivery:'3 weeks',tier:0,includes:['Video consultation with you and family','Up to 3 candidate profiles','1 family video introduction','Written feedback summary']},
+{name:'Cross-Border Family Introduction',price:300,delivery:'6 weeks',tier:1,includes:['Video calls with both families','Up to 5 candidate profiles','Up to 2 family video introductions','Wali / family meeting arranged','Weekly progress updates']},
+{name:'Full Cross-Border Support',price:500,delivery:'3 months',tier:2,includes:['Video calls with both families','Up to 8 candidate profiles','Up to 3 introductions and family meetings','Support through engagement / nikah stage with an imam','Priority progress updates']}]},
+{name:'Maryam',rating:'★5.0',city:'Birmingham',langs:['English','Russian'],about:'Works with women and their parents.',quote:'I speak with the woman and her wali first, and share no photo until both sides say yes.',packages:[
+{name:'Woman & Wali Consultation',price:100,delivery:'2 weeks',tier:0,includes:['Call with the woman and her wali first','Up to 3 candidate profiles','1 wali-present introduction','Feedback call after the introduction']},
+{name:'Woman & Wali Introduction',price:300,delivery:'6 weeks',tier:1,includes:['Calls with the woman, her wali and the other family','Up to 5 candidate profiles','Up to 2 introductions','Wali / family meeting arranged','No photo shared until both sides say yes']},
+{name:'Full Woman & Family Support',price:500,delivery:'3 months',tier:2,includes:['Calls with the woman, her wali and the other family','Up to 8 candidate profiles','Up to 3 introductions and family meetings','Support through engagement discussions','Priority progress updates']}]}];
+let selectedPackage=null,chosenPackage=null,foundMakers=null;
+const scopeForTier=t=>['Small — shortlist + first introduction','Medium — + wali/family meeting','Large — through engagement/nikah with imam'][t];
+function packageCard(m,p,i,button){return '<div class="package'+(i===1?' featured':'')+'"><div class="pkghead"><h4 style="margin:0">'+esc(p.name)+(i===1?' <span class="chip">Most chosen</span>':'')+'</h4><span class="pkgprice">$'+p.price+'</span></div><p class="muted">Delivery: '+esc(p.delivery)+' · funded into escrow, released by milestones</p><ul>'+p.includes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(button?'<button class="btn secondary smallbtn" type="button" data-choose-package="'+esc(m.name)+':'+i+'">Start with this package</button>':'')+'</div>'}
+function choosePackage(makerName,index,goBrief){const m=makers.find(x=>x.name===makerName);if(!m)return;const p=m.packages[index];selectedPackage={...p,maker:makerName};
+$('budget').value='$'+p.price;$('scope').selectedIndex=p.tier;$('timeline').selectedIndex=p.tier;
+const note=$('packagenote');note.hidden=false;note.innerHTML='<b>Selected package:</b> '+esc(makerName)+' — '+esc(p.name)+' · $'+p.price+' · '+esc(p.delivery)+'. Complete your brief below; this package will be preselected in '+esc(makerName)+'\'s proposal.';
+if(goBrief){location.hash='brief';setTimeout(()=>$('f').scrollIntoView({behavior:'smooth',block:'start'}),60)}}
+function renderPackages(){$('packages').innerHTML=makers.map(m=>'<div class="card"><h3><span class="avatar">'+m.name[0]+'</span>'+m.name+' '+m.rating+' <span class="muted">(invented example)</span></h3><p>'+esc(m.city)+' · '+esc(m.langs.join(', '))+'. '+esc(m.about)+'</p><p class="muted">Checked by: video call and two references (planned)</p><div class="packages">'+m.packages.map((p,i)=>packageCard(m,p,i,true)).join('')+'</div></div>').join('');
+document.querySelectorAll('[data-choose-package]').forEach(b=>b.onclick=()=>{const[n,i]=b.dataset.choosePackage.split(':');choosePackage(n,+i,true)})}
+renderPackages();
+function proposalHTML(m,budget,scope,timeline){const parsed=parseInt(String(budget).replace(/[^0-9]/g,''),10)||300;
+let rec=m.packages.findIndex(p=>p.price===parsed);if(rec<0)rec=1;
+if(selectedPackage&&selectedPackage.maker===m.name)rec=m.packages.findIndex(p=>p.name===selectedPackage.name);
+const rp=m.packages[rec];
+return `<div class="proposal"><h4><span class="avatar">${m.name[0]}</span>${m.name} ${m.rating} <span class="muted">(invented example)</span></h4><p>${esc(m.city)}${m.local?' (your city)':''} · shares ${esc(m.shared.join(', '))}</p><p>“${esc(m.quote)}”</p><p><b>Recommended package: ${esc(rp.name)} · $${rp.price} · ${esc(rp.delivery)}</b></p><ul>${rp.includes.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><details><summary>Compare ${esc(m.name)}'s 3 packages and choose one</summary><div class="packages">${m.packages.map((p,i)=>`<label class="package-option"><input class="pkgradio" type="radio" name="pkg-${m.name}" value="${i}" ${i===rec?'checked':''}><span><b>${esc(p.name)} · $${p.price} · ${esc(p.delivery)}</b><small>${esc(p.includes.join(' · '))}</small></span></label>`).join('')}</div><p class="muted">The chosen package price becomes the escrow total. You agree milestones with ${esc(m.name)} before paying by card.</p></details><div class="actions"><button class="btn sendbtn smallbtn" type="button" data-name="${m.name}"></button><button class="btn secondary shortbtn smallbtn" type="button" aria-pressed="false">♡ Shortlist</button></div></div>`}
 const alias={'русский':'russian','türkçe':'turkish','turkce':'turkish'};
 function matches(lang,city){const want=lang.toLowerCase().split(/[,;\/&+]|\s+and\s+|\s+/).map(x=>alias[x]||x);
 return makers.map(m=>({...m,shared:m.langs.filter(l=>want.includes(l.toLowerCase())),local:m.city.toLowerCase()===city.toLowerCase()}))
 .filter(m=>m.shared.length).sort((a,b)=>b.local-a.local||b.shared.length-a.shared.length)}
 let closed=false,chosen='';
-let escrow={total:300,funded:false,customerAgree:false,makerAgree:false,miles:[]};
+let escrow={total:300,funded:false,customerAgree:false,makerAgree:false,miles:[],paymentStage:'none',last4:'',auth:''};
 const money=n=>'$'+Number(n||0).toLocaleString('en-US');
 function defaultMiles(total,scope){const a=Math.round(total*.3),b=Math.round(total*.4),c=total-a-b;
 const last=scope.startsWith('Large')?'Engagement / nikah stage with imam':scope.startsWith('Small')?'First introduction completed':'Wali / family meeting arranged';
 return[{title:'Shortlist of suitable candidates',amount:a,status:'planned'},{title:'Introduction — both sides say yes',amount:b,status:'planned'},{title:last,amount:c,status:'planned'}]}
 function escTotals(){let released=0,refunded=0,held=0;escrow.miles.forEach(m=>{if(m.status==='released')released+=m.amount;else if(m.status==='refunded')refunded+=m.amount;else if(m.status==='split'){released+=Math.floor(m.amount/2);refunded+=m.amount-Math.floor(m.amount/2)}else if(escrow.funded)held+=m.amount});return{released,refunded,held}}
 function renderEscrow(){const box=$('escrowbox');if(!box)return;const sum=escrow.miles.reduce((x,m)=>x+(+m.amount||0),0);const t=escTotals();
-const status=!chosen?'Choose a matchmaker first':!escrow.funded?'Agree milestones, then fund escrow':'Escrow funded (simulated)';
+const status=escrow.funded?'Escrow funded (simulated)':escrow.paymentStage==='card'?'Card payment (simulated)':!chosen?'Choose a matchmaker & package':!escrow.customerAgree||!escrow.makerAgree?'Agree milestones, then fund escrow':'Ready for card payment';
 let h='<p><span class="status">'+esc(status)+'</span></p>';
 h+='<div class="money"><div><b>'+money(escrow.total)+'</b>Budget</div><div><b>'+money(escrow.funded?t.held:0)+'</b>Held in escrow</div><div><b>'+money(t.released)+'</b>Released</div></div>';
 if(t.refunded)h+='<p class="muted">Refunded to customer: '+money(t.refunded)+'</p>';
+if(escrow.funded&&escrow.last4)h+='<div class="receipt" tabindex="-1"><h4 style="margin:0 0 6px">✓ Card payment approved (simulated)</h4><p>'+money(escrow.total)+' is now <b>held in escrow</b> on card •••• '+esc(escrow.last4)+' · simulated authorisation '+esc(escrow.auth)+'. '+(chosen?esc(chosen):'The matchmaker')+' has not received the money yet — each milestone is released only after you approve it.</p></div>';
 h+='<progress max="'+escrow.total+'" value="'+t.released+'" aria-label="Released from escrow"></progress>';
 if(!escrow.funded)h+='<label>Escrow total to fund ($)<input id="esctotal" type="number" min="1" step="1" value="'+escrow.total+'"></label>';
-h+='<p>'+(chosen?'Matchmaker: <b>'+esc(chosen)+'</b> (invented example). ':'No matchmaker chosen yet — review proposals and send your brief first. ')+'Milestones must add up to the budget: <b>'+money(sum)+' of '+money(escrow.total)+'</b>'+(sum===escrow.total?' ✓':' — please adjust the amounts')+'</p>';
+if(!escrow.funded){const pool=foundMakers===null?makers:foundMakers;
+h+='<div class="card" style="margin:12px 0"><h4 style="margin:0 0 8px">Matchmaker &amp; package</h4>';
+if(!pool.length)h+='<p class="muted">No example matchmaker matches your brief languages yet, so there is no package to fund. Edit the brief languages to English, Russian or Turkish to try the demo flow.</p>';
+if(chosen&&chosenPackage)h+='<p><b>'+esc(chosen)+'</b> (invented example) · <b>'+esc(chosenPackage.name)+' package</b> · '+money(chosenPackage.price)+' · delivery '+esc(chosenPackage.delivery)+'</p><ul>'+chosenPackage.includes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+else h+='<p class="muted">No matchmaker chosen yet. Choose one here, or send your brief from the Proposals tab first — either way, this is what unlocks the Fund button.</p>';
+if(pool.length)h+='<div class="paygrid"><label>Matchmaker<select id="escmaker">'+pool.map(m=>'<option '+(m.name===chosen?'selected':'')+'>'+esc(m.name)+'</option>').join('')+'</select></label><label>Package<select id="escpkg"></select></label></div><button class="btn secondary smallbtn" type="button" id="useescpackage">'+(chosen?'Change matchmaker / package':'Use this matchmaker &amp; package')+'</button><p class="muted">Choosing a package sets the escrow total and resets the milestone agreements below, so both sides agree to the exact package first.</p></div>';else h+='</div>'}
+h+='<p>Milestones must add up to the budget: <b>'+money(sum)+' of '+money(escrow.total)+'</b>'+(sum===escrow.total?' ✓':' — please adjust the amounts')+'</p>';
 escrow.miles.forEach((m,i)=>{h+='<div class="mile"><h4 style="margin:0 0 8px">Milestone '+(i+1)+' · '+money(m.amount)+' · '+esc(m.status)+'</h4>';
 if(!escrow.funded){h+='<label>What will be done?<input data-mile-title="'+i+'" value="'+esc(m.title)+'"></label><label>Amount ($)<input data-mile-amount="'+i+'" type="number" min="1" step="1" value="'+m.amount+'"></label><button class="btn secondary smallbtn" type="button" data-mile-remove="'+i+'">Remove milestone</button>'}
 else{h+='<p>'+esc(m.title)+'</p>';
@@ -229,19 +284,54 @@ h+='</div>'});
 if(!escrow.funded){h+='<div class="actions"><button class="btn secondary smallbtn" type="button" id="addmile">+ Add milestone</button></div>';
 h+='<label class="check"><input type="checkbox" id="custagree" '+(escrow.customerAgree?'checked':'')+'><span>I agree to these milestones and amounts.</span></label>';
 h+='<label class="check"><input type="checkbox" id="makeragree" '+(escrow.makerAgree?'checked':'')+'><span>'+(chosen?esc(chosen):'The matchmaker')+' agrees to these milestones (simulated).</span></label>';
-const canFund=chosen&&sum===escrow.total&&escrow.customerAgree&&escrow.makerAgree&&!closed;
-h+='<button class="btn" type="button" id="fundescrow" '+(canFund?'':'disabled')+'>Fund '+money(escrow.total)+' into escrow (simulated)</button>';
-h+='<p class="muted">Both sides must agree and milestones must equal the budget before funding. '+(closed?'This brief is closed.':'')+'</p>'}
+const canFund=!!chosen&&sum===escrow.total&&escrow.customerAgree&&escrow.makerAgree&&!closed;
+const req=[[!!chosen,'Matchmaker & package chosen'+(chosen?' — '+chosen+(chosenPackage?', '+chosenPackage.name:''):' (use the selector above or the Proposals tab)')],[sum===escrow.total,'Milestones add up to '+money(escrow.total)],[escrow.customerAgree,'You agree to the milestones'],[escrow.makerAgree,(chosen||'The matchmaker')+' agrees to the milestones'],[!closed,'Brief is open']];
+h+='<h4>Before card payment</h4><ul class="checklist">'+req.map(([ok,txt])=>'<li class="'+(ok?'':'todo')+'">'+(ok?'✓ ':'○ ')+esc(txt)+'</li>').join('')+'</ul>';
+if(closed)h+='<button class="btn secondary smallbtn" type="button" id="reopenescrow">Reopen brief</button> ';
+if(escrow.paymentStage==='card'&&canFund){
+h+='<div class="paybox" id="paybox"><h4 style="margin:0 0 8px">Card payment — simulated checkout</h4><p class="muted"><b>Demo only:</b> the test card below is prefilled. Never enter a real card on this page. No real money moves.</p>';
+h+='<div class="orderline"><span>'+esc(chosenPackage?chosenPackage.name+' package':'Matchmaker package')+' · '+esc(chosen)+'</span><b>'+money(escrow.total)+'</b></div><div class="orderline"><span>Held in escrow for milestones</span><span>'+money(escrow.total)+'</span></div><div class="orderline"><span>Halal Link cut (pilot)</span><span>$0</span></div><div class="orderline"><span>Payment-provider fee (simulated)</span><span>$0</span></div><div class="orderline total"><span>Total due now</span><span>'+money(escrow.total)+'</span></div>';
+h+='<form id="payform" novalidate style="margin-top:12px"><label>Name on card<input id="cardname" autocomplete="cc-name" value="Demo Customer"></label><label>Card number<input id="cardnumber" inputmode="numeric" autocomplete="cc-number" value="4242 4242 4242 4242"></label><div class="paygrid"><label>Expiry (MM/YY)<input id="cardexpiry" inputmode="numeric" autocomplete="cc-exp" value="12/30" placeholder="MM/YY"></label><label>CVC<input id="cardcvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" value="123"></label></div><label>Billing postcode (optional)<input id="cardzip" autocomplete="postal-code"></label><p id="payerror" class="error" role="alert"></p><div class="actions"><button class="btn" type="submit" id="paynow">Pay '+money(escrow.total)+' into escrow (simulated)</button><button class="btn secondary" type="button" id="paycancel">Back to milestones</button></div><p class="muted">Your card funds the escrow hold. '+(chosen?esc(chosen):'The matchmaker')+' is paid only milestone by milestone after your approval; disputed money stays held. In the real service this checkout would be run by a licensed payment partner.</p></form></div>'}
+else{
+h+='<button class="btn" type="button" id="fundescrow" '+(canFund?'':'disabled')+'>Fund '+money(escrow.total)+' into escrow — continue to card payment</button>';
+h+='<p class="muted">'+(canFund?'Next step: simulated card checkout. The matchmaker does not receive the money yet.':'The Fund button unlocks when every item above is ✓.')+'</p>'}}
 else if(escrow.miles.every(m=>['released','refunded','split'].includes(m.status)))h+='<div class="sent"><h3>✓ Escrow complete (simulated)</h3><p>Released '+money(t.released)+' · Refunded '+money(t.refunded)+' · Held '+money(t.held)+'.</p></div>';
 box.innerHTML=h;
-box.querySelectorAll('[data-mile-title]').forEach(inp=>inp.onchange=()=>{escrow.miles[+inp.dataset.mileTitle].title=inp.value;escrow.customerAgree=escrow.makerAgree=false;renderEscrow()});
-box.querySelectorAll('[data-mile-amount]').forEach(inp=>inp.onchange=()=>{escrow.miles[+inp.dataset.mileAmount].amount=Math.max(0,Math.round(+inp.value||0));escrow.customerAgree=escrow.makerAgree=false;renderEscrow()});
-box.querySelectorAll('[data-mile-remove]').forEach(b=>b.onclick=()=>{escrow.miles.splice(+b.dataset.mileRemove,1);escrow.customerAgree=escrow.makerAgree=false;renderEscrow()});
-const et=$('esctotal');if(et)et.onchange=()=>{escrow.total=Math.max(1,Math.round(+et.value||0));escrow.customerAgree=escrow.makerAgree=false;renderEscrow()};
-const add=$('addmile');if(add)add.onclick=()=>{escrow.miles.push({title:'New milestone — agree what will be done',amount:0,status:'planned'});escrow.customerAgree=escrow.makerAgree=false;renderEscrow()};
+box.querySelectorAll('[data-mile-title]').forEach(inp=>inp.onchange=()=>{escrow.miles[+inp.dataset.mileTitle].title=inp.value;escrow.customerAgree=escrow.makerAgree=false;escrow.paymentStage='none';renderEscrow()});
+box.querySelectorAll('[data-mile-amount]').forEach(inp=>inp.onchange=()=>{escrow.miles[+inp.dataset.mileAmount].amount=Math.max(0,Math.round(+inp.value||0));escrow.customerAgree=escrow.makerAgree=false;escrow.paymentStage='none';renderEscrow()});
+box.querySelectorAll('[data-mile-remove]').forEach(b=>b.onclick=()=>{escrow.miles.splice(+b.dataset.mileRemove,1);escrow.customerAgree=escrow.makerAgree=false;escrow.paymentStage='none';renderEscrow()});
+const et=$('esctotal');if(et)et.onchange=()=>{escrow.total=Math.max(1,Math.round(+et.value||0));escrow.customerAgree=escrow.makerAgree=false;escrow.paymentStage='none';renderEscrow()};
+const add=$('addmile');if(add)add.onclick=()=>{escrow.miles.push({title:'New milestone — agree what will be done',amount:0,status:'planned'});escrow.customerAgree=escrow.makerAgree=false;escrow.paymentStage='none';renderEscrow()};
 const ca=$('custagree');if(ca)ca.onchange=()=>{escrow.customerAgree=ca.checked;renderEscrow()};
 const ma=$('makeragree');if(ma)ma.onchange=()=>{escrow.makerAgree=ma.checked;renderEscrow()};
-const fund=$('fundescrow');if(fund)fund.onclick=()=>{escrow.funded=true;escrow.miles.forEach(m=>m.status='held');$('step3').className='done';$('step4').className='done';renderEscrow()};
+const escMaker=$('escmaker'),escPkg=$('escpkg');
+function fillEscPkgs(){if(!escMaker||!escPkg)return;const m=makers.find(x=>x.name===escMaker.value)||makers[0];
+escPkg.innerHTML=m.packages.map((p,i)=>'<option value="'+i+'" '+((chosen===m.name&&chosenPackage&&chosenPackage.name===p.name)||(!chosen&&p.price===escrow.total)?'selected':'')+'>'+esc(p.name)+' — $'+p.price+' · '+esc(p.delivery)+'</option>').join('')}
+if(escMaker){fillEscPkgs();escMaker.onchange=fillEscPkgs}
+const usePkg=$('useescpackage');if(usePkg)usePkg.onclick=()=>{const m=makers.find(x=>x.name===escMaker.value);const p=m.packages[+escPkg.value||0];
+chosen=m.name;chosenPackage={...p,maker:m.name};selectedPackage=chosenPackage;
+escrow={total:p.price,funded:false,customerAgree:false,makerAgree:false,miles:defaultMiles(p.price,scopeForTier(p.tier)),paymentStage:'none',last4:'',auth:''};
+$('act-sent').textContent='1';$('act-interviewing').textContent='1';$('step2').className='done';sync();renderEscrow();
+setTimeout(()=>$('escrowbox').scrollIntoView({behavior:'smooth',block:'start'}),60)};
+const reopen=$('reopenescrow');if(reopen)reopen.onclick=()=>{closed=false;sync();renderEscrow()};
+const fund=$('fundescrow');if(fund)fund.onclick=()=>{escrow.paymentStage='card';renderEscrow();
+setTimeout(()=>{const pb=$('paybox');if(pb)pb.scrollIntoView({behavior:'smooth',block:'start'});const cn=$('cardnumber');if(cn)cn.focus({preventScroll:true})},60)};
+const payCancel=$('paycancel');if(payCancel)payCancel.onclick=()=>{escrow.paymentStage='none';renderEscrow();setTimeout(()=>{const f=$('fundescrow');if(f)f.focus()},60)};
+const cardNum=$('cardnumber');if(cardNum)cardNum.oninput=()=>{cardNum.value=cardNum.value.replace(/\D/g,'').slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 ')};
+const cardExp=$('cardexpiry');if(cardExp)cardExp.oninput=()=>{const d=cardExp.value.replace(/\D/g,'').slice(0,4);cardExp.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d};
+const payForm=$('payform');if(payForm)payForm.onsubmit=e=>{e.preventDefault();
+const digits=$('cardnumber').value.replace(/\D/g,''),exp=$('cardexpiry').value.trim(),cvc=$('cardcvc').value.trim(),err=$('payerror');
+const luhnOk=(()=>{let sum2=0,alt=false;for(let i=digits.length-1;i>=0;i--){let d=+digits[i];if(alt){d*=2;if(d>9)d-=9}sum2+=d;alt=!alt}return digits.length>=13&&digits.length<=19&&sum2%10===0})();
+const em=exp.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);const expOk=!!em&&new Date(2000+ +em[2],+em[1],0)>=new Date();
+if(!$('cardname').value.trim()){err.textContent='Please enter the name on the card.';return}
+if(!luhnOk){err.textContent='That card number does not look valid. In this demo, keep the prefilled test card 4242 4242 4242 4242.';return}
+if(!expOk){err.textContent='Please enter a future expiry date as MM/YY.';return}
+if(!/^\d{3,4}$/.test(cvc)){err.textContent='Please enter the 3–4 digit CVC.';return}
+err.textContent='';const payNow=$('paynow');payNow.disabled=true;payNow.textContent='Processing simulated payment…';$('paycancel').disabled=true;
+setTimeout(()=>{escrow.funded=true;escrow.paymentStage='paid';escrow.last4=digits.slice(-4);
+escrow.auth='SIM-'+Math.floor(100000+Math.random()*900000);escrow.miles.forEach(m=>m.status='held');
+$('step3').className='done';$('step4').className='done';renderEscrow();
+setTimeout(()=>{const r=document.querySelector('.receipt');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});r.focus({preventScroll:true})}},60)},900)};
 const act=(attr,fn)=>box.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>fn(b));
 act('data-mile-submit',b=>{escrow.miles[+b.dataset.mileSubmit].status='submitted';renderEscrow()});
 act('data-mile-release',b=>{escrow.miles[+b.dataset.mileRelease].status='released';renderEscrow()});
@@ -249,14 +339,14 @@ act('data-mile-changes',b=>{escrow.miles[+b.dataset.mileChanges].status='changes
 act('data-mile-dispute',b=>{escrow.miles[+b.dataset.mileDispute].status='disputed';renderEscrow()});
 act('data-dispute-resolve',b=>{const[i,r]=b.dataset.disputeResolve.split(':');escrow.miles[+i].status=r;renderEscrow()});
 }
-function sync(){document.querySelectorAll('.sendbtn').forEach(b=>{const n=b.dataset.name;b.disabled=closed||!!chosen;
+function sync(){document.querySelectorAll('.pkgradio').forEach(r=>r.disabled=closed||!!chosen);document.querySelectorAll('.sendbtn').forEach(b=>{const n=b.dataset.name;b.disabled=closed||!!chosen;
 b.textContent=chosen?(n===chosen?'✓ Sent (simulated)':'Not chosen'):closed?'Brief closed':'Send my brief to '+n+' →'});
 $('briefstatus').textContent=closed?'● Closed — not accepting proposals':chosen?'● In conversation — brief sent (simulated)':'● Open — accepting proposals';
 $('closebrief').textContent=closed?'Reopen brief':'Close brief'}
 $('f').addEventListener('submit',e=>{e.preventDefault();
 const v=id=>$(id).value.trim();
-$('text').value=['Halal Link marriage brief',...[['Headline','headline'],['Written by','who'],['Age','age'],['Man or woman','sex'],['City','city'],['Wali or family','wali'],['Languages','lang'],['Escrow budget','budget'],['Scope','scope'],['Timeline','timeline'],['What matters','values'],['Deal-breakers','no']].map(([l,i])=>l+': '+($(i).value||'none')),'Escrow: budget funded into escrow (simulated in demo), released by mutually agreed milestones; disputed money stays held.','The person getting married agrees to this search.'].join('\n');
-$('said').textContent='';$('forgot').textContent='';$('sentbox').hidden=true;closed=false;chosen='';
+$('text').value=['Halal Link marriage brief',...[['Headline','headline'],['Written by','who'],['Age','age'],['Man or woman','sex'],['City','city'],['Wali or family','wali'],['Languages','lang'],['Escrow budget','budget'],['Scope','scope'],['Timeline','timeline'],['What matters','values'],['Deal-breakers','no']].map(([l,i])=>l+': '+($(i).value||'none')),...(selectedPackage?['Selected package: '+selectedPackage.maker+' — '+selectedPackage.name+' · $'+selectedPackage.price+' · '+selectedPackage.delivery]:[]),'Escrow: package price funded by card into escrow (simulated in demo), released by mutually agreed milestones; disputed money stays held.','The person getting married agrees to this search.'].join('\n');
+$('said').textContent='';$('forgot').textContent='';$('sentbox').hidden=true;closed=false;chosen='';chosenPackage=null;
 try{$('remember').checked?localStorage.setItem('hl-brief',JSON.stringify(Object.fromEntries(fields.map(i=>[i,$(i).value])))):localStorage.removeItem('hl-brief')}catch(x){}
 const city=v('city')||'your city',lang=v('lang')||'your languages',budget=v('budget'),scope=v('scope'),timeline=v('timeline');
 const headline=v('headline')||('Marriage search in '+city+' — '+(v('age')?v('age')+'-year-old ':'')+v('sex').toLowerCase()+', '+timeline.toLowerCase());
@@ -267,15 +357,18 @@ $('listingchips').innerHTML=[scope.split(' —')[0]+' scope',v('wali')?'Wali / f
 $('listingvalues').textContent=v('values');
 $('listingno').textContent=v('no')||'None stated.';
 $('listingdetails').innerHTML=[['Escrow budget',budget],['Scope',scope],['Timeline',timeline],['Written by',v('who')],['Person getting married',(v('age')?v('age')+', ':'')+v('sex')],['Wali / family contact',v('wali')||'To be confirmed'],['City',city],['Languages',lang]].map(([k,val])=>'<div><span>'+esc(k)+'</span><b>'+esc(val)+'</b></div>').join('');
-const found=matches(lang,v('city'));$('act-proposals').textContent=found.length;document.querySelector('[data-tab=proposals]').textContent='Proposals ('+found.length+')';$('act-shortlisted').textContent='0';$('act-sent').textContent='0';$('act-interviewing').textContent='0';
+const found=matches(lang,v('city'));foundMakers=found;$('act-proposals').textContent=found.length;document.querySelector('[data-tab=proposals]').textContent='Proposals ('+found.length+')';$('act-shortlisted').textContent='0';$('act-sent').textContent='0';$('act-interviewing').textContent='0';
 $('step2').className='';$('step3').className='';$('step4').className='';
-const parsed=parseInt(String(budget).replace(/[^0-9]/g,''),10);escrow={total:parsed||300,funded:false,customerAgree:false,makerAgree:false,miles:defaultMiles(parsed||300,scope)};renderEscrow();
-$('proposals').innerHTML=found.length?found.map(m=>`<div class="proposal"><h4><span class="avatar">${m.name[0]}</span>${m.name} ${m.rating} <span class="muted">(invented example)</span></h4><p>${esc(m.city)}${m.local?' (your city)':''} · shares ${esc(m.shared.join(', '))}</p><p class="muted">${esc(scope)} · ${esc(timeline)} · escrow budget ${esc(budget)}</p><p>“${esc(m.quote)}”</p><div class="actions"><button class="btn sendbtn smallbtn" type="button" data-name="${m.name}"></button><button class="btn secondary shortbtn smallbtn" type="button" aria-pressed="false">♡ Shortlist</button></div></div>`).join(''):'<p class="card">No example matchmaker shares your languages ('+esc(lang)+'). The demo has English, Russian and Turkish. Edit the brief to try one of these.</p>';
+const parsed=parseInt(String(budget).replace(/[^0-9]/g,''),10);escrow={total:parsed||300,funded:false,customerAgree:false,makerAgree:false,miles:defaultMiles(parsed||300,scope),paymentStage:'none',last4:'',auth:''};renderEscrow();
+$('proposals').innerHTML=found.length?found.map(m=>proposalHTML(m,budget,scope,timeline)).join(''):'<p class="card">No example matchmaker shares your languages ('+esc(lang)+'). The demo has English, Russian and Turkish. Edit the brief to try one of these.</p>';
 document.querySelectorAll('.shortbtn').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥ Shortlisted':'♡ Shortlist';$('act-shortlisted').textContent=document.querySelectorAll('.shortbtn[aria-pressed=true]').length});
 document.querySelectorAll('.sendbtn').forEach(b=>b.onclick=()=>{
 chosen=b.dataset.name;
+const maker=makers.find(x=>x.name===chosen);const radio=document.querySelector('input[name="pkg-'+chosen+'"]:checked');
+const pkg=maker.packages[radio?+radio.value:1];chosenPackage={...pkg,maker:chosen};selectedPackage=chosenPackage;
+escrow={total:pkg.price,funded:false,customerAgree:false,makerAgree:false,miles:defaultMiles(pkg.price,scopeForTier(pkg.tier)),paymentStage:'none',last4:'',auth:''};
 $('act-sent').textContent='1';$('act-interviewing').textContent='1';$('step2').className='done';renderEscrow();
-$('sentbox').innerHTML=`<h3>✓ Brief sent to ${esc(b.dataset.name)} (simulated)</h3><p>Status updated above: <b>1 sent · 1 in conversation</b>. In the real service, ${esc(b.dataset.name)} would now read your brief, talk with you and your wali/family, and agree milestones with you. Then you fund the budget into escrow before any search starts, and release each part only after approving that milestone. No photo or contact detail is shared until both sides say yes.</p><p><button class="btn" type="button" id="goescrow">Next: agree milestones &amp; fund escrow</button> <a class="btn secondary" href="#safety">Safety rules</a> <a href="#example" style="color:inherit">See how an introduction works</a></p>`;
+$('sentbox').innerHTML=`<h3>✓ Brief sent to ${esc(b.dataset.name)} (simulated)</h3><p>Status updated above: <b>1 sent · 1 in conversation</b>. In the real service, ${esc(b.dataset.name)} would now read your brief, talk with you and your wali/family, and agree milestones for the <b>${esc(pkg.name)} package ($${pkg.price}, ${esc(pkg.delivery)})</b> with you. Then you fund the package price by card into escrow before any search starts, and release each part only after approving that milestone. No photo or contact detail is shared until both sides say yes.</p><p><button class="btn" type="button" id="goescrow">Next: agree milestones &amp; fund escrow</button> <a class="btn secondary" href="#safety">Safety rules</a> <a href="#example" style="color:inherit">See how an introduction works</a></p>`;
 $('sentbox').hidden=false;const ge=$('goescrow');if(ge)ge.onclick=()=>{tab('escrow');setTimeout(()=>$('tab-escrow').scrollIntoView({behavior:'smooth',block:'start'}),60)};
 sync();
 setTimeout(()=>$('sentbox').scrollIntoView({behavior:'smooth',block:'start'}),60);});
@@ -288,16 +381,18 @@ tabs.forEach((b,i)=>{b.id='t-'+b.dataset.tab;b.setAttribute('aria-controls','tab
 b.onclick=()=>tab(b.dataset.tab);
 b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];tab(n.dataset.tab);n.focus()}});
 $('editbrief').onclick=()=>{$('f').scrollIntoView({behavior:'smooth',block:'start'});$('headline').focus({preventScroll:true})};
-$('closebrief').onclick=()=>{closed=!closed;sync();renderEscrow()};
+$('closebrief').onclick=()=>{closed=!closed;if(closed)escrow.paymentStage='none';sync();renderEscrow()};
 const fields=['headline','who','age','sex','city','lang','values','no','budget','scope','timeline','wali'];
 try{const d=JSON.parse(localStorage.getItem('hl-brief'));if(d){fields.forEach(i=>{if(typeof d[i]==='string')$(i).value=d[i]});$('remember').checked=true}}catch(x){}
-$('forget').onclick=()=>{try{localStorage.removeItem('hl-brief')}catch(x){}$('f').reset();$('out').hidden=true;$('text').value='';
+$('forget').onclick=()=>{try{localStorage.removeItem('hl-brief')}catch(x){}$('f').reset();$('out').hidden=true;$('text').value='';chosen='';chosenPackage=null;selectedPackage=null;foundMakers=null;$('packagenote').hidden=true;
 ['outtitle','listingmeta','listingchips','listingvalues','listingno','listingdetails','proposals','sentbox','escrowbox'].forEach(i=>$(i).textContent='');$('forgot').textContent='Brief deleted.'};
 function copier(btn,box,msg,after){$(btn).onclick=()=>{const fail=()=>{$(box).select();$(msg).textContent='Text selected. Copy it from your menu.'};
 try{navigator.clipboard.writeText($(box).value).then(()=>{$(msg).textContent=after?'Copied ✓ Now review proposals ↓':'Copied';if(after)after()},fail)}catch(e){fail()}}}
 copier('copy','text','said',()=>{tab('proposals');setTimeout(()=>$('tab-proposals').scrollIntoView({behavior:'smooth',block:'start'}),60)});copier('mcopy','mtext','msaid');
 $('m').addEventListener('submit',e=>{e.preventDefault();
-$('mtext').value=['Halal Link matchmaker application',...[['Name','mname'],['City','mcity'],['Languages','mlang'],['Experience','mexp'],['Usual fee','mfee']].map(([l,i])=>l+': '+($(i).value||'to be agreed'))].join('\n');
+const pkgs=[1,2,3].map(n=>({name:$('mp'+n+'name').value.trim(),price:+$('mp'+n+'price').value||0,delivery:$('mp'+n+'delivery').value.trim(),includes:$('mp'+n+'includes').value.split(/\n|;/).map(x=>x.trim()).filter(Boolean),meetings:$('mp'+n+'meetings').value.trim()})).filter(p=>p.name&&p.price&&p.includes.length);
+$('mpackages').innerHTML=pkgs.length?'<div class="packages">'+pkgs.map((p,i)=>packageCard({name:$('mname').value.trim()},p,i,false)+(p.meetings?'<p class="muted" style="margin:-4px 0 8px">Introductions / meetings: '+esc(p.meetings)+'</p>':'')).join('')+'</div>':'<p class="muted">Add at least one complete package.</p>';
+$('mtext').value=['Halal Link matchmaker application',...[['Name','mname'],['City','mcity'],['Languages','mlang'],['Experience','mexp']].map(([l,i])=>l+': '+($(i).value||'to be agreed')),'','My packages:',...pkgs.flatMap((p,i)=>['Package '+(i+1)+': '+p.name+' — $'+p.price+' · delivery '+p.delivery,...p.includes.map(x=>'  - '+x),...(p.meetings?['  Introductions / meetings: '+p.meetings]:[])]),'','Customers fund the package price by card into escrow; I am paid by mutually agreed milestones after customer approval.'].join('\n');
 $('msaid').textContent='';$('mout').hidden=false;$('mout').scrollIntoView()});
 const steps=[['The brief','Maryam, 27, and her father Murad describe what matters: regular prayer, kindness, and staying near family.'],
 ['The matchmaker talks','Amina speaks with Maryam alone and then with her family, to make sure the wishes are Maryam\'s own.'],
