@@ -131,6 +131,23 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 .threadtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .makerbrief{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;margin-bottom:10px}
 @media(max-width:760px){.msggrid{grid-template-columns:1fr}.msggrid.threadopen .convlist{display:none}.msggrid:not(.threadopen) .threadpane{display:none}.conv .preview{max-width:150px}}
+/* Messenger two doors */
+.msgdoors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}
+.msgdoor{position:relative;text-align:center;border:2px solid var(--gold);background:linear-gradient(180deg,var(--card),var(--bg));color:var(--fg);border-radius:999px 999px 18px 18px;padding:38px 16px 16px;cursor:pointer;font-family:var(--sans);box-shadow:0 8px 22px rgba(11,43,37,.08)}
+.msgdoor:before{content:"";position:absolute;inset:8px;border:1px solid rgba(194,154,62,.55);border-radius:999px 999px 13px 13px;pointer-events:none}
+.msgdoor:hover{transform:translateY(-1px)}
+.msgdoor[aria-pressed=true]{background:linear-gradient(180deg,#103B32,#17473b);color:#FFFDF7;border-color:var(--gold)}
+.msgdoor[aria-pressed=true] .doorwhy{color:#F7F3EA}
+.msgdoor .dooricon{display:block;font-size:1.7rem;line-height:1;margin-bottom:6px}
+.msgdoor .doorname{display:block;font-family:var(--serif);font-size:clamp(1.15rem,3.4vw,1.45rem);font-weight:800;line-height:1.15}
+.msgdoor .doorwhy{display:block;color:var(--muted);font-size:.93rem;line-height:1.45;margin:8px auto 10px;max-width:340px}
+.msgdoor .doorcount{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:4px 11px;font-size:.85rem;font-weight:800;background:rgba(194,154,62,.14)}
+.msgdoor .doorunread{display:inline-block;background:#b42318;color:#fff;border-radius:999px;min-width:22px;text-align:center;padding:2px 7px;font-size:.8rem;font-weight:800;margin-left:6px}
+.allchatsrow{text-align:center;margin:2px 0 12px}
+.allchatsrow button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 16px;font:700 .9rem var(--sans);cursor:pointer}
+.allchatsrow button[aria-pressed=true]{background:var(--green);color:var(--on)}
+.doorchip{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:800;background:var(--bg)}
+@media(max-width:560px){.msgdoors{gap:8px}.msgdoor{padding:30px 10px 13px;border-radius:150px 150px 16px 16px}.msgdoor:before{inset:6px;border-radius:140px 140px 12px 12px}.msgdoor .doorwhy{font-size:.85rem}}
 
 /* v21 mosque-dome explanatory opening, strengthened in v22 */
 .heroMosque{position:relative;overflow:hidden;background:linear-gradient(180deg,#0B2B25 0%,#103B32 72%,#17473b 100%);color:#FFFDF7;border:2px solid var(--gold);border-radius:999px 999px 24px 24px;padding:34px 22px 24px;text-align:center;margin:0 0 16px;box-shadow:0 14px 34px rgba(11,43,37,.18)}
@@ -393,13 +410,13 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 </section>
 
 <section id="v-messenger" hidden>
-<div class="archHead"><h2 id="messengerheading" tabindex="-1">Messenger</h2><p>Your full inbox, always here — every matchmaker who sent a proposal, was invited, or was hired, plus Halal Link support. Guarded chat with wali/family included. Keep payment inside escrow and contact details inside Halal Link until both sides say yes. Example conversations are labelled demo; real conversations start after a proposal or invite.</p></div>
+<div class="archHead"><h2 id="messengerheading" tabindex="-1">Messenger</h2><p>Your full inbox, always here — with <b>two doors</b>. Door 1 is for <b>potential matchmaker proposals</b>: compare and ask questions before you choose. Door 2 is <b>Customer</b>: your chosen matchmaker, wali/family, escrow and Halal Link support/arbiter. Guarded chat, payment inside escrow, and no contact details shared until both sides say yes. Example conversations are labelled demo; real conversations start after a proposal or invite.</p></div>
 <div id="messengerbox"></div>
 </section>
 
 <section id="v-safety" hidden>
 <h2>Safety and family</h2>
-<div class="card"><ul><li>Adults only, and only with their own consent.</li><li>No photo or contact detail is shared until both say yes.</li><li>No private one-to-one meetings. A mahram or family member is present.</li><li>Messages between the two include a family member.</li><li>A woman's wali is involved from the start.</li><li>Nobody is pressured. Both the man and the woman can say no.</li><li>Halal Link does not perform the nikah. Mahr and the contract are arranged by the families with an imam.</li><li>Never send money to a match, and never pay a matchmaker outside escrow. Card payment happens only inside the Halal Link checkout — never through a payment link a matchmaker sends you. Report any such request.</li><li>Escrow protects both sides: the customer funds first, the matchmaker is paid milestone by milestone only when both sides agree to release that milestone (matchmaker ready to be paid, customer ready to pay), and if there is a misunderstanding, the Halal Link arbiter resolves it — disputed money stays frozen in escrow until the arbiter hears both sides, reviews the evidence and decides to release, refund or split it.</li><li>Reviews are optional and come only after escrow release: the customer may give the matchmaker 1 to 5 stars and write a recommendation if they want, or skip it. Leaving, skipping or removing a review never changes the escrow payment, and a matchmaker must never pressure a customer for a good review.</li><li>Messenger is guarded: customer and matchmaker talk inside Halal Link with wali/family included. Do not share phone, email or social accounts, and never pay outside escrow — messages asking for that can be reported and blocked.</li><li>You can ask for your brief to be deleted at any time.</li></ul></div>
+<div class="card"><ul><li>Adults only, and only with their own consent.</li><li>No photo or contact detail is shared until both say yes.</li><li>No private one-to-one meetings. A mahram or family member is present.</li><li>Messages between the two include a family member.</li><li>A woman's wali is involved from the start.</li><li>Nobody is pressured. Both the man and the woman can say no.</li><li>Halal Link does not perform the nikah. Mahr and the contract are arranged by the families with an imam.</li><li>Never send money to a match, and never pay a matchmaker outside escrow. Card payment happens only inside the Halal Link checkout — never through a payment link a matchmaker sends you. Report any such request.</li><li>Escrow protects both sides: the customer funds first, the matchmaker is paid milestone by milestone only when both sides agree to release that milestone (matchmaker ready to be paid, customer ready to pay), and if there is a misunderstanding, the Halal Link arbiter resolves it — disputed money stays frozen in escrow until the arbiter hears both sides, reviews the evidence and decides to release, refund or split it.</li><li>Reviews are optional and come only after escrow release: the customer may give the matchmaker 1 to 5 stars and write a recommendation if they want, or skip it. Leaving, skipping or removing a review never changes the escrow payment, and a matchmaker must never pressure a customer for a good review.</li><li>Messenger has two doors — potential matchmaker proposals, and Customer for your chosen matchmaker, wali/family, escrow and support — and is guarded: customer and matchmaker talk inside Halal Link with wali/family included. Do not share phone, email or social accounts, and never pay outside escrow — messages asking for that can be reported and blocked.</li><li>You can ask for your brief to be deleted at any time.</li></ul></div>
 <p class="muted">These are pilot rules. Formal ID and background checks are not in place yet, so families should check for themselves too.</p>
 <div class="card"><h3>Halal Link arbiter — resolving misunderstandings</h3><p>If a customer and matchmaker disagree about whether a milestone was done, either side can open an arbiter case. That milestone's money stays frozen in escrow. The Halal Link arbiter is neutral — not the customer and not the matchmaker — hears both sides, and reviews the brief, the milestones both sides agreed, platform messages and any evidence. The arbiter then decides to release the money to the matchmaker, refund the customer, or split it fairly, and gives the reason to both sides. The arbiter decides about the escrow payment only; nobody can be forced into a marriage, and either person can always say no.</p><p class="muted">Simulated in this demo. In the real service the arbiter process, timelines and any review with new evidence would be set out in the platform terms before funding, and a licensed payment partner would carry out the decision.</p></div>
 <div class="card"><h3>Sharia review: not done yet</h3><p>These rules are a draft. Scholars differ on some points. For example, the Hanafi school allows an adult woman to marry without a wali under conditions, while the majority require one. Ask a trusted imam to check this page before real families use it.</p></div>
@@ -771,7 +788,7 @@ makers.push(
 {name:'Fatima',rating:'★4.9',ratingNum:4.9,reviews:19,success:97,title:'Matchmaker for families & wali · London',city:'London',langs:['English'],specs:['Families & wali','Women & parents'],response:'Usually replies same day',starting:300,about:'Calm, organised introductions for families who want wali involved from the first call.',how:'1) Family call 2) Must-haves agreed together 3) Shortlist with reasons 4) Wali-present meeting.',quote:'I keep families informed at every step and never rush a decision.',reviewList:[['★★★★★','Clear, kind and organised. (fictional review)']]},
 {name:'Bilal',rating:'★4.7',ratingNum:4.7,reviews:15,success:94,title:'Matchmaker for professionals abroad · Remote',city:'Remote',langs:['English','Turkish'],specs:['Professionals abroad','Family meetings'],response:'Usually replies in 1–2 days',starting:100,about:'Helps professionals abroad involve family early, with video introductions across time zones.',how:'1) Video call with family 2) Search by city/language 3) Family video introduction 4) Feedback after every step.',quote:'Family first, even across time zones — clear updates, no pressure.',reviewList:[['★★★★★','Honest timelines and good communication. (fictional review)']]});
 let viewMode='customer',propFilter='All',proposals=[],propSeq=0,arrivalMsg='',sentByMe=[];
-let conversations={},activeThread='Amina',msgSearch='',msgThreadOpen=false,msgShowArchived=false;
+let conversations={},activeThread='Amina',msgSearch='',msgThreadOpen=false,msgShowArchived=false,msgDoor='all';
 const openBriefs=[
 {title:'Seeking a husband in London — family involved',city:'London',langs:'English, Russian',budget:'$300',timeline:'1–3 months',summary:'Woman, 27. Kind, prays regularly, wants children, happy to stay near family. Wali involved. No photo shared yet.'},
 {title:'Seeking a wife — professional abroad, family video meetings',city:'Remote',langs:'English, Turkish',budget:'$500',timeline:'3–6 months',summary:'Man, 31, living abroad for work. Family involved from the start. Open to moving for the right marriage.'},
@@ -793,6 +810,15 @@ return conversations[name]}
 function addMsg(name,from,text){const c=ensureThread(name);c.messages.push({from,text});c.lastTime='now';
 if(from!=='customer'&&!(location.hash==='#messenger'&&activeThread===name&&msgThreadOpen))c.unread++;
 updateBadges();return c}
+function threadDoor(name){
+if(name==='Halal Link Support'||/wali|family/i.test(name))return'customer';
+if(chosen&&name===chosen)return'customer';
+const p=proposals.find(x=>x.maker===name);
+if(p&&p.status==='Hired')return'customer';
+return'proposals'}
+function doorThreads(door){return Object.values(conversations).filter(c=>!c.archived&&(door==='all'||threadDoor(c.name)===door))}
+function doorUnread(door){return doorThreads(door).reduce((a,c)=>a+c.unread,0)}
+function doorLabel(door){return door==='customer'?'Customer door':'Potential matchmaker proposals door'}
 function seedConversations(){
 ensureThread('Amina',{lastTime:'2h',messages:[{from:'system',text:'Demo conversation — Amina sent a proposal for your brief. Wali/family are included.'},{from:'maker',text:'Assalamu alaikum. I read your brief and sent my proposal. I meet both families separately first, then arrange a wali-present introduction.'},{from:'customer',text:'Wa alaikum assalam, thank you. Please update my family too.'},{from:'maker',text:'Of course. I will explain every step here before anything is shared.'}]});
 conversations.Amina.unread=1;
@@ -876,7 +902,7 @@ bindPropButtons(box)}
 const _chooseMaker=chooseMaker;
 chooseMaker=function(name,goContract){proposals.forEach(p=>{if(p.maker===name){p.status='Hired';p.unread=false}});
 _chooseMaker(name,goContract);ensureThread(name);
-addMsg(name,'system','You hired '+name+' for your brief (simulated). Next: agree milestones together, then fund escrow by card. Money stays held until both agree to release each milestone.');
+addMsg(name,'system','You hired '+name+' for your brief (simulated). This conversation has moved from the Potential matchmaker proposals door to your Customer door in Messenger. Next: agree milestones together, then fund escrow by card. Money stays held until both agree to release each milestone.');
 addMsg(name,'maker','Thank you for choosing me. Let us agree the milestones together here, with your wali/family included, before any escrow is funded.');
 renderProposals();renderBriefProposals();updateBadges()};
 inviteMaker=function(name){invitedMakers.add(name);ensureThread(name);
@@ -889,21 +915,28 @@ if(p&&(p.status==='New'||p.status==='Shortlisted'))p.status='Interviewing';openT
 seedMessenger=function(note){if(!chosen)return;ensureThread(chosen);if(note)addMsg(chosen,'system',note)};
 goMessenger=function(note){if(chosen){ensureThread(chosen);if(note)addMsg(chosen,'system',note);openThread(chosen)}
 else{location.hash='messenger';renderMessenger()}};
-function openThread(name){ensureThread(name);activeThread=name;msgThreadOpen=true;conversations[name].unread=0;
+function openThread(name){ensureThread(name);activeThread=name;msgDoor=threadDoor(name);msgThreadOpen=true;conversations[name].unread=0;
 if(location.hash!=='#messenger')location.hash='messenger';renderMessenger();updateBadges();
 setTimeout(()=>{const h=$('messengerheading');if(h)h.focus({preventScroll:true});scrollTo(0,0)},60)}
 function convPreview(c){const last=c.messages[c.messages.length-1];return last?last.text:''}
 function renderConvList(){const box=$('convListBox');if(!box)return;
 const q=msgSearch.trim().toLowerCase();
-const list=Object.values(conversations).filter(c=>(msgShowArchived||!c.archived)&&(!q||(c.name+' '+convPreview(c)).toLowerCase().includes(q)))
+const list=Object.values(conversations).filter(c=>(msgShowArchived||!c.archived)&&(msgDoor==='all'||threadDoor(c.name)===msgDoor)&&(!q||(c.name+' '+convPreview(c)).toLowerCase().includes(q)))
 .sort((a,b)=>(b.unread-a.unread)||a.name.localeCompare(b.name));
-box.innerHTML=list.length?list.map(c=>{const m=makerByName(c.name);return '<button class="conv" type="button" data-thread="'+esc(c.name)+'" aria-current="'+(activeThread===c.name)+'"><span class="avatar">'+esc(c.name[0])+'</span><span style="min-width:0"><b><span class="presence '+(c.online?'on':'')+'"></span>'+esc(c.name)+'</b> <span class="muted">'+esc(m.rating||'')+'</span><span class="preview">'+esc(convPreview(c))+'</span></span><span class="when">'+esc(c.lastTime)+'</span>'+(c.unread?'<span class="unread">'+c.unread+'</span>':'')+(c.muted?'<span class="muted">🔕</span>':'')+'</button>'}).join('')
-:'<p class="muted">No conversations match that search.</p>';
+if(list.length){box.innerHTML=list.map(c=>{const m=makerByName(c.name);return '<button class="conv" type="button" data-thread="'+esc(c.name)+'" aria-current="'+(activeThread===c.name)+'"><span class="avatar">'+esc(c.name[0])+'</span><span style="min-width:0"><b><span class="presence '+(c.online?'on':'')+'"></span>'+esc(c.name)+'</b> <span class="muted">'+esc(m.rating||'')+'</span><span class="doorchip">'+(threadDoor(c.name)==='customer'?'🚪 Customer':'💌 Proposals')+'</span><span class="preview">'+esc(convPreview(c))+'</span></span><span class="when">'+esc(c.lastTime)+'</span>'+(c.unread?'<span class="unread">'+c.unread+'</span>':'')+(c.muted?'<span class="muted">🔕</span>':'')+'</button>'}).join('')}
+else if(q){box.innerHTML='<p class="muted">No conversations in this door match that search. Try All chats.</p>'}
+else if(msgDoor==='proposals'){box.innerHTML='<div class="card" style="margin:0"><h4 style="margin-top:0">No proposal conversations yet</h4><p>Post your brief and matchmakers will send proposals here. You can compare them and ask questions before choosing anyone.</p><div class="actions"><a class="btn smallbtn" href="#brief">Post my brief</a><a class="btn secondary smallbtn" href="#matchmakers">Find matchmakers</a></div></div>'}
+else if(msgDoor==='customer'){box.innerHTML='<div class="card" style="margin:0"><h4 style="margin-top:0">No chosen matchmaker yet</h4><p>When you hire one matchmaker, their conversation moves through this Customer door — with wali/family, escrow, milestones and Halal Link support.</p><div class="actions"><button class="btn smallbtn" type="button" id="doorSeeProposals">See proposals</button><a class="btn secondary smallbtn" href="#proposals">Open Proposals tab</a></div></div>';
+const dsp=$('doorSeeProposals');if(dsp)dsp.onclick=()=>{msgDoor='proposals';msgThreadOpen=false;renderMessenger()}}
+else{box.innerHTML='<p class="muted">No conversations yet.</p>'}
 box.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread))}
-function renderThread(){const box=$('threadPaneBox');if(!box)return;const c=ensureThread(activeThread);const m=makerByName(activeThread);
+function renderThread(){const box=$('threadPaneBox');if(!box)return;
+if(msgDoor!=='all'&&threadDoor(activeThread)!==msgDoor){const first=doorThreads(msgDoor)[0];
+if(first){activeThread=first.name}else{box.innerHTML='<div class="card"><h3>'+(msgDoor==='customer'?'🚪 Customer door':'💌 Potential matchmaker proposals door')+'</h3><p>'+(msgDoor==='customer'?'After you choose one matchmaker, your contract conversation, wali/family, escrow updates and Halal Link support/arbiter will live here.':'Matchmakers who send proposals will appear here, so you can compare and ask questions before hiring.')+'</p><div class="actions">'+(msgDoor==='customer'?'<a class="btn" href="#proposals">See proposals</a>':'<a class="btn" href="#brief">Post my brief</a><a class="btn secondary" href="#matchmakers">Find matchmakers</a>')+'</div></div>';return}}
+const c=ensureThread(activeThread);const m=makerByName(activeThread);
 const isSupport=activeThread==='Halal Link Support';const t=escTotals();
 let h='<div class="msgwrap"><div class="msghead"><button class="btn secondary smallbtn" type="button" id="msgBack">← All chats</button><span class="avatar">'+esc(activeThread[0])+'</span><div class="grow" style="flex:1"><h3>'+esc(activeThread)+' '+esc(m.rating||'')+'</h3><p class="muted" style="margin:0"><span class="presence '+(c.online?'on':'')+'"></span>'+(c.online?'Online':'Away')+' (simulated) · '+esc(m.city)+' · '+esc(m.langs.join(', '))+(isSupport?'':' · invented example')+'</p></div></div>';
-h+='<div style="padding:10px 14px;border-bottom:1px solid var(--line)"><span class="chip">'+(chosen===activeThread?'Hired for your brief':'Proposal / invite thread')+'</span> <span class="chip">Escrow: '+(escrow.funded?money(t.held)+' held · '+money(t.released)+' released':'not funded yet')+'</span> <span class="chip">Wali/family included</span>'
+h+='<div style="padding:10px 14px;border-bottom:1px solid var(--line)"><span class="doorchip">'+(threadDoor(activeThread)==='customer'?'🚪 Customer door':'💌 Potential matchmaker proposals door')+'</span> <span class="chip">'+(chosen===activeThread?'Hired for your brief':activeThread==='Halal Link Support'?'Support & arbiter':'Proposal / invite thread')+'</span> <span class="chip">Escrow: '+(escrow.funded?money(t.held)+' held · '+money(t.released)+' released':'not funded yet')+'</span> <span class="chip">Wali/family included</span>'
 +'<div class="threadtools"><a class="btn secondary smallbtn" href="#proposals">View proposal</a><a class="btn secondary smallbtn" href="#contracts">Contract</a><button class="btn secondary smallbtn" type="button" id="msgArchive">'+(c.archived?'Unarchive':'Archive')+'</button><button class="btn secondary smallbtn" type="button" id="msgMute">'+(c.muted?'Unmute':'Mute')+'</button><button class="btn secondary smallbtn" type="button" id="msgReport">'+(c.reported?'✓ Reported (simulated)':'Report')+'</button><button class="btn secondary smallbtn" type="button" id="msgBlock">'+(c.blocked?'Unblock':'Block')+'</button></div></div>';
 h+='<div class="msglist" id="msglist" aria-live="polite">'+c.messages.map(x=>'<div class="bubble '+(x.from==='customer'?'me':x.from==='system'?'system':'them')+'">'+(x.from==='maker'?'<b>'+esc(activeThread)+'</b><br>':x.from==='customer'?'<b>You</b><br>':'')+esc(x.text)+'<small>'+(x.from==='system'?'Halal Link':'Simulated · just now')+'</small></div>').join('')+'</div>';
 if(c.blocked)h+='<div class="sent" style="margin:12px"><b>Conversation blocked (simulated).</b><p class="muted">This matchmaker cannot message you here. Halal Link support/arbiter can still review the escrow record.</p><button class="btn secondary smallbtn" type="button" id="msgUnblock">Unblock</button></div>';
@@ -932,11 +965,21 @@ if(!cc.muted)notify(threadName+' replied in Messenger (simulated).','messenger:'
 if(location.hash==='#messenger'){renderThread();renderConvList()}updateBadges()},900)};
 const mt=$('msgtext');if(mt)mt.oninput=()=>c.draft=mt.value}
 renderMessenger=function(){const box=$('messengerbox');if(!box)return;seedConversations();
-box.innerHTML='<div class="msggrid'+(msgThreadOpen?' threadopen':'')+'" id="msgGrid"><div class="convlist"><h3 style="margin-top:0">Conversations</h3>'
+const makerView=viewMode==='maker';
+const d1n=doorThreads('proposals').length,d2n=doorThreads('customer').length;
+const d1u=doorUnread('proposals'),d2u=doorUnread('customer'),allu=doorUnread('all');
+box.innerHTML='<div class="msgdoors" role="group" aria-label="Messenger doors">'
++'<button class="msgdoor" type="button" data-msgdoor="proposals" aria-pressed="'+(msgDoor==='proposals')+'"><span class="dooricon" aria-hidden="true">💌</span><span class="doorname">Potential matchmaker proposals</span><span class="doorwhy">'+(makerView?'Customers who received your proposals or invited you. Answer questions here before they choose.':'Matchmakers who sent you proposals. Compare them, ask questions and shortlist — before you choose anyone.')+'</span><span class="doorcount">'+d1n+' conversation'+(d1n===1?'':'s')+(d1u?'<span class="doorunread">'+d1u+' new</span>':'')+'</span></button>'
++'<button class="msgdoor" type="button" data-msgdoor="customer" aria-pressed="'+(msgDoor==='customer')+'"><span class="dooricon" aria-hidden="true">🚪</span><span class="doorname">Customer</span><span class="doorwhy">'+(makerView?'Your hired customer contract: wali/family, escrow milestones and Halal Link support/arbiter in one place.':'Your chosen matchmaker, wali/family, escrow and milestones — plus Halal Link support/arbiter. Everything after you choose, in one place.')+'</span><span class="doorcount">'+d2n+' conversation'+(d2n===1?'':'s')+(d2u?'<span class="doorunread">'+d2u+' new</span>':'')+'</span></button>'
++'</div><div class="allchatsrow"><button type="button" data-msgdoor="all" aria-pressed="'+(msgDoor==='all')+'">All chats'+(allu?' · '+allu+' new':'')+'</button></div>'
++'<div class="msggrid'+(msgThreadOpen?' threadopen':'')+'" id="msgGrid"><div class="convlist"><h3 style="margin-top:0">'+(msgDoor==='proposals'?'💌 Potential matchmaker proposals':msgDoor==='customer'?'🚪 Customer':'All chats')+'</h3>'
 +'<label>Search conversations<input id="msgSearchInput" type="search" placeholder="Search by name or message…" value="'+esc(msgSearch)+'"></label>'
 +'<label class="check"><input type="checkbox" id="msgShowArchived" '+(msgShowArchived?'checked':'')+'><span>Show archived</span></label>'
 +'<div id="convListBox"></div><p class="muted">Demo inbox — example conversations are labelled. Real conversations start after a proposal or invite, and Messenger is always here.</p></div>'
 +'<div class="threadpane" id="threadPaneBox"></div></div>';
+box.querySelectorAll('[data-msgdoor]').forEach(b=>b.onclick=()=>{msgDoor=b.dataset.msgdoor;msgThreadOpen=false;
+if(msgDoor!=='all'&&threadDoor(activeThread)!==msgDoor){const first=doorThreads(msgDoor)[0];if(first)activeThread=first.name}
+renderMessenger()});
 renderConvList();renderThread();updateBadges();
 const si=$('msgSearchInput');si.oninput=()=>{msgSearch=si.value;renderConvList()};
 $('msgShowArchived').onchange=e=>{msgShowArchived=e.target.checked;renderConvList()}};
@@ -997,7 +1040,7 @@ renderBriefProposals();if(location.hash==='#proposals')renderProposals();updateB
 document.addEventListener('click',e=>{
 if(e.target.closest('[data-mile-dispute]')&&chosen)setTimeout(()=>addMsg(chosen,'system','Arbiter case opened (simulated). That milestone money is frozen in escrow while the Halal Link arbiter hears both sides.'),80);
 if(e.target.closest('[data-mile-decide]')&&chosen)setTimeout(()=>addMsg(chosen,'system','Arbiter decision issued (simulated). Reason given to both sides in Escrow & milestones.'),80);
-if(e.target.closest('#useescmaker'))setTimeout(()=>{if(chosen){ensureThread(chosen);proposals.forEach(p=>{if(p.maker===chosen)p.status='Hired'});addMsg(chosen,'system','You chose '+chosen+' for your brief (simulated). Agree milestones, then fund escrow.');updateBadges()}},80)});
+if(e.target.closest('#useescmaker'))setTimeout(()=>{if(chosen){ensureThread(chosen);proposals.forEach(p=>{if(p.maker===chosen)p.status='Hired'});addMsg(chosen,'system','You chose '+chosen+' for your brief (simulated). This conversation has moved to your Customer door in Messenger. Agree milestones, then fund escrow.');updateBadges()}},80)});
 seedConversations();seedProposals();renderProposals();renderMessenger();renderMakerWorkspace();renderNotifs();updateBadges();
 
 </script>
