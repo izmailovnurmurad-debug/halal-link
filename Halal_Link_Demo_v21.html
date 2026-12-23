@@ -60,24 +60,37 @@ body{margin:0;padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!imp
 fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}legend{font-family:var(--serif);font-size:1.05rem;padding:0 6px}
 @media(max-width:480px){.paygrid{grid-template-columns:1fr}}
 .reviewbox{border:2px solid var(--gold);border-radius:16px;padding:16px;background:var(--card);margin:14px 0}
-.stars{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
-.starbtn{background:transparent;border:0;color:var(--muted);font-size:2.2rem;line-height:1;padding:4px 6px;cursor:pointer;border-radius:10px}
+.stars{display:flex;gap:2px;flex-wrap:nowrap;margin:8px 0;max-width:100%}
+.starbtn{background:transparent;border:0;color:var(--muted);font-size:clamp(1.7rem,10vw,2.2rem);line-height:1;padding:4px 2px;cursor:pointer;border-radius:10px;flex:0 1 auto;min-width:0}
 .starbtn.on{color:var(--gold)}
-.reviewstars{color:var(--gold);font-size:1.4rem;letter-spacing:2px}
+.reviewstars{color:var(--gold);font-size:1.4rem;letter-spacing:2px;white-space:nowrap}
+.msgwrap{border:2px solid var(--gold);border-radius:16px;background:var(--card);overflow:hidden}
+.msghead{display:flex;gap:10px;align-items:center;padding:14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.msghead h3{margin:0}.msglist{padding:14px;display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto}
+.bubble{max-width:86%;padding:10px 13px;border-radius:16px;border:1px solid var(--line);background:var(--bg);overflow-wrap:anywhere}
+.bubble.me{align-self:flex-end;background:var(--green);color:var(--on);border-color:var(--green)}
+.bubble.them{align-self:flex-start}.bubble.system{align-self:center;max-width:100%;text-align:center;color:var(--muted);font-size:.9rem;border-style:dashed}
+.bubble small{display:block;opacity:.75;margin-top:4px;font-size:.78rem}
+.msgcomposer{border-top:1px solid var(--line);padding:12px;background:var(--bg)}
+.msgrow{display:flex;gap:8px;align-items:flex-end}.msgrow textarea{flex:1;margin:0;resize:vertical}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.quick button{border:1px solid var(--gold);background:transparent;color:var(--fg);border-radius:20px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.88rem}
+.conv{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;font:inherit}
+.conv[aria-current=true]{border-color:var(--gold);border-width:2px}.unread{margin-left:auto;background:var(--green);color:var(--on);border-radius:999px;padding:2px 8px;font-size:.8rem;font-weight:700}
+@media(max-width:480px){.bubble{max-width:92%}.msgrow{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <div class="brand">Halal Link</div>
 <p class="muted">Prototype v21 · Pre-launch demo. No real users, payments or verification yet. All people fictional/simulated.</p>
-<nav><a href="#brief">Your brief</a><a href="#home">Home</a><a href="#example">Example</a><a href="#matchmakers">Matchmakers</a><a href="#safety">Safety</a><a href="#pilot">Pilot</a></nav>
+<nav><a href="#brief">Your brief</a><a href="#home">Home</a><a href="#example">Example</a><a href="#matchmakers">Matchmakers</a><a href="#messenger">Messenger</a><a href="#safety">Safety</a><a href="#pilot">Pilot</a></nav>
 
 <section id="v-home" hidden>
 <div class="arch"><h1>A matchmaker who works for your family</h1>
 <p>Tell us what matters for marriage. A real person searches and introduces, with respect and privacy.</p>
 <a class="btn" href="#brief">Write your brief</a><p></p><a href="#example" style="color:inherit">See an example first</a></div>
 <h2>How it works</h2>
-<ol><li>You, or a parent with you, write a short brief and set a budget, for example $100 or $300.</li><li>Matchmakers send proposals for your brief with their plan and timeline. Choose a matchmaker, then agree the work in <b>milestones</b> that add up to your budget.</li><li>Tap <b>Fund into escrow</b> and continue to a <b>simulated card payment</b>. The money is held in escrow — the matchmaker does not receive it yet.</li><li>Each milestone stays held in escrow until <b>both sides agree to release it</b>: the matchmaker confirms the work is done and they are ready to be paid, and you confirm you are ready to pay. Only then is that part released. If there is a misunderstanding, you can request changes or ask the <b>Halal Link arbiter</b> to resolve it: the money stays held while our neutral arbiter hears both sides, checks the agreed milestone and evidence, and decides whether to release, refund or split that milestone.</li><li>Meetings happen with family present, never the two alone.</li><li>After escrow money is released to the matchmaker, you <b>may</b> leave a review — <b>1 to 5 stars</b>, with a written recommendation only if you want to. It is completely optional: skip it if you prefer, and skipping never changes the payment.</li></ol>
+<ol><li>You, or a parent with you, write a short brief and set a budget, for example $100 or $300.</li><li>Matchmakers send proposals for your brief with their plan and timeline. Choose a matchmaker, then agree the work in <b>milestones</b> that add up to your budget.</li><li>Tap <b>Fund into escrow</b> and continue to a <b>simulated card payment</b>. The money is held in escrow — the matchmaker does not receive it yet.</li><li>Each milestone stays held in escrow until <b>both sides agree to release it</b>: the matchmaker confirms the work is done and they are ready to be paid, and you confirm you are ready to pay. Only then is that part released. If there is a misunderstanding, you can request changes or ask the <b>Halal Link arbiter</b> to resolve it: the money stays held while our neutral arbiter hears both sides, checks the agreed milestone and evidence, and decides whether to release, refund or split that milestone.</li><li>Meetings happen with family present, never the two alone.</li><li>After escrow money is released to the matchmaker, you <b>may</b> leave a review — <b>1 to 5 stars</b>, with a written recommendation only if you want to. It is completely optional: skip it if you prefer, and skipping never changes the payment.</li><li>Then you are sent to the <b>Messenger</b> tab — a guarded chat with your matchmaker, with wali/family included, to plan the next steps together.</li></ol>
 <div class="card"><h3>Matchmakers come to the customer</h3><p>Post a brief with your budget. Rated matchmakers message you proposals matched by <b>location and language</b> — compare their plan, timeline and price, then agree milestones and fund escrow by card together. Imams and mosques can become trusted partners later — partners, not gatekeepers.</p><a class="btn" href="#brief">Post a customer brief</a> <a href="#matchmakers" style="color:inherit">See matchmakers</a></div>
 <p class="muted">Later vision (not now): guided matching and family support after marriage — only after the matchmaker pilot proves families pay and matchmakers stay.</p>
 </section>
@@ -125,6 +138,7 @@ fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0
 <button type="button" role="tab" aria-selected="true" data-tab="details">Brief details</button>
 <button type="button" role="tab" aria-selected="false" data-tab="proposals">Proposals (3)</button>
 <button type="button" role="tab" aria-selected="false" data-tab="escrow">Escrow &amp; milestones</button>
+<button type="button" role="tab" aria-selected="false" data-tab="messenger">Messenger</button>
 <button type="button" role="tab" aria-selected="false" data-tab="copytab">Copy text</button>
 </div>
 <div id="tab-details">
@@ -145,6 +159,12 @@ fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0
 <h3>Escrow &amp; milestones (simulated)</h3>
 <p class="muted">No real money moves in this demo and the card checkout uses a test card only — never enter a real card here. In the real service, a licensed payment partner would take the card payment and hold the funds in escrow. Halal Link takes no cut during the pilot; any payment-provider fee would be shown before you fund. <b>Halal Link is the arbiter:</b> if customer and matchmaker misunderstand or disagree about a milestone, either side can open an arbiter case. That milestone stays frozen in escrow while the arbiter hears both sides and reviews the brief, agreed milestone, platform messages and evidence, then decides to release it to the matchmaker, refund the customer, or split it fairly. After money is released, the customer may optionally rate the matchmaker from 1 to 5 stars and add a recommendation if they wish — or skip the review entirely.</p>
 <div id="escrowbox"></div>
+</div>
+<div id="tab-messenger" hidden>
+<h3>Messenger</h3>
+<p>Your permanent guarded chat with your matchmaker — like a workroom for the search. Wali/family are included, and no photo or contact detail is shared until both sides say yes.</p>
+<p class="muted">After escrow release and the optional review, Halal Link sends you here to continue talking with your matchmaker.</p>
+<a class="btn" href="#messenger">Open Messenger</a>
 </div>
 <div id="tab-copytab" hidden>
 <p class="muted">Prefer a messaging app? Copy this text and send it yourself.</p>
@@ -179,9 +199,15 @@ fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0
 <div id="mout" class="card" hidden><h3>Your application</h3><textarea id="mtext" rows="12" readonly aria-label="Your application"></textarea><p></p><button class="btn" id="mcopy" type="button">Copy application</button> <span id="msaid" role="status"></span></div>
 </section>
 
+<section id="v-messenger" hidden>
+<h2 id="messengerheading" tabindex="-1">Messenger</h2>
+<p class="muted">Permanent tab · Guarded customer–matchmaker chat (simulated). Wali/family included. Keep payment inside escrow and contact details inside Halal Link until both sides say yes.</p>
+<div id="messengerbox"></div>
+</section>
+
 <section id="v-safety" hidden>
 <h2>Safety and family</h2>
-<div class="card"><ul><li>Adults only, and only with their own consent.</li><li>No photo or contact detail is shared until both say yes.</li><li>No private one-to-one meetings. A mahram or family member is present.</li><li>Messages between the two include a family member.</li><li>A woman's wali is involved from the start.</li><li>Nobody is pressured. Both the man and the woman can say no.</li><li>Halal Link does not perform the nikah. Mahr and the contract are arranged by the families with an imam.</li><li>Never send money to a match, and never pay a matchmaker outside escrow. Card payment happens only inside the Halal Link checkout — never through a payment link a matchmaker sends you. Report any such request.</li><li>Escrow protects both sides: the customer funds first, the matchmaker is paid milestone by milestone only when both sides agree to release that milestone (matchmaker ready to be paid, customer ready to pay), and if there is a misunderstanding, the Halal Link arbiter resolves it — disputed money stays frozen in escrow until the arbiter hears both sides, reviews the evidence and decides to release, refund or split it.</li><li>Reviews are optional and come only after escrow release: the customer may give the matchmaker 1 to 5 stars and write a recommendation if they want, or skip it. Leaving, skipping or removing a review never changes the escrow payment, and a matchmaker must never pressure a customer for a good review.</li><li>You can ask for your brief to be deleted at any time.</li></ul></div>
+<div class="card"><ul><li>Adults only, and only with their own consent.</li><li>No photo or contact detail is shared until both say yes.</li><li>No private one-to-one meetings. A mahram or family member is present.</li><li>Messages between the two include a family member.</li><li>A woman's wali is involved from the start.</li><li>Nobody is pressured. Both the man and the woman can say no.</li><li>Halal Link does not perform the nikah. Mahr and the contract are arranged by the families with an imam.</li><li>Never send money to a match, and never pay a matchmaker outside escrow. Card payment happens only inside the Halal Link checkout — never through a payment link a matchmaker sends you. Report any such request.</li><li>Escrow protects both sides: the customer funds first, the matchmaker is paid milestone by milestone only when both sides agree to release that milestone (matchmaker ready to be paid, customer ready to pay), and if there is a misunderstanding, the Halal Link arbiter resolves it — disputed money stays frozen in escrow until the arbiter hears both sides, reviews the evidence and decides to release, refund or split it.</li><li>Reviews are optional and come only after escrow release: the customer may give the matchmaker 1 to 5 stars and write a recommendation if they want, or skip it. Leaving, skipping or removing a review never changes the escrow payment, and a matchmaker must never pressure a customer for a good review.</li><li>Messenger is guarded: customer and matchmaker talk inside Halal Link with wali/family included. Do not share phone, email or social accounts, and never pay outside escrow — messages asking for that can be reported and blocked.</li><li>You can ask for your brief to be deleted at any time.</li></ul></div>
 <p class="muted">These are pilot rules. Formal ID and background checks are not in place yet, so families should check for themselves too.</p>
 <div class="card"><h3>Halal Link arbiter — resolving misunderstandings</h3><p>If a customer and matchmaker disagree about whether a milestone was done, either side can open an arbiter case. That milestone's money stays frozen in escrow. The Halal Link arbiter is neutral — not the customer and not the matchmaker — hears both sides, and reviews the brief, the milestones both sides agreed, platform messages and any evidence. The arbiter then decides to release the money to the matchmaker, refund the customer, or split it fairly, and gives the reason to both sides. The arbiter decides about the escrow payment only; nobody can be forced into a marriage, and either person can always say no.</p><p class="muted">Simulated in this demo. In the real service the arbiter process, timelines and any review with new evidence would be set out in the platform terms before funding, and a licensed payment partner would carry out the decision.</p></div>
 <div class="card"><h3>Sharia review: not done yet</h3><p>These rules are a draft. Scholars differ on some points. For example, the Hanafi school allows an adult woman to marry without a wali under conditions, while the majority require one. Ask a trusted imam to check this page before real families use it.</p></div>
@@ -197,11 +223,11 @@ fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0
 </section>
 </main>
 <script>
-const $=id=>document.getElementById(id),views=['home','example','brief','matchmakers','safety','pilot'];
+const $=id=>document.getElementById(id),views=['home','example','brief','matchmakers','messenger','safety','pilot'];
 function show(){let v=location.hash.slice(1);if(!views.includes(v))v='brief';
 views.forEach(n=>$('v-'+n).hidden=n!==v);
 document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
-addEventListener('hashchange',()=>{show();const h=document.querySelector('section:not([hidden]) :is(h1,h2)');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});show();
+addEventListener('hashchange',()=>{show();if(location.hash==='#messenger')renderMessenger();const h=document.querySelector('section:not([hidden]) :is(h1,h2)');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});show();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const makers=[
 {name:'Amina',rating:'★4.9',city:'London',langs:['English','Russian'],about:'Works with families. Meets both sides separately first.',quote:'I meet both families separately first, then arrange a wali-present introduction.'},
@@ -225,6 +251,37 @@ function escTotals(){let released=0,refunded=0,held=0;escrow.miles.forEach(m=>{i
 function reviewState(){if(!escrow.review)escrow.review={rating:0,text:'',status:'none',prompted:false};return escrow.review}
 function starText(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
 function scrollToReview(){setTimeout(()=>{const r=$('reviewbox');if(r){r.scrollIntoView({behavior:'smooth',block:'start'});const hd=$('reviewheading');if(hd)hd.focus({preventScroll:true})}},60)}
+let messenger={for:'',messages:[],blocked:false,reported:false,draft:''};
+function seedMessenger(note){if(!chosen)return;if(messenger.for!==chosen){messenger={for:chosen,messages:[
+{from:'system',text:'Guarded Messenger opened for your brief. Wali/family are included in this conversation.'},
+{from:'maker',text:'Assalamu alaikum, thank you for trusting me with your search. I will update you and your family here, step by step.'},
+{from:'system',text:'Safety: no photo or contact detail until both sides say yes. Never pay outside escrow.'}],blocked:false,reported:false,draft:''}}
+if(note&&!messenger.messages.some(m=>m.text===note))messenger.messages.push({from:'system',text:note})}
+function goMessenger(note){seedMessenger(note);location.hash='messenger';renderMessenger();setTimeout(()=>{const h=$('messengerheading');if(h)h.focus({preventScroll:true});scrollTo(0,0)},80)}
+function renderMessenger(){const box=$('messengerbox');if(!box)return;
+if(!chosen){box.innerHTML='<div class="card"><h3>No conversation yet</h3><p>Messenger opens when you choose a matchmaker for your brief. After escrow release and the optional review, you will be sent here automatically.</p><div class="actions"><a class="btn" href="#brief">Go to your brief</a><a class="btn secondary" href="#matchmakers">See matchmakers</a></div></div>';return}
+seedMessenger();
+const maker=makers.find(m=>m.name===chosen)||{name:chosen,rating:'',city:'',langs:[]};
+let h='<button class="conv" type="button" aria-current="true"><span class="avatar">'+esc(maker.name[0])+'</span><span><b>'+esc(maker.name)+' '+esc(maker.rating)+'</b><br><span class="muted">'+esc(maker.city)+' · '+(maker.langs||[]).join(', ')+' · your matchmaker (invented example)</span></span><span class="unread">Guarded</span></button>';
+h+='<div class="msgwrap"><div class="msghead"><span class="avatar">'+esc(maker.name[0])+'</span><div><h3>'+esc(maker.name)+'</h3><p class="muted" style="margin:0">Customer + matchmaker + wali/family · simulated chat</p></div></div>';
+h+='<div class="msglist" id="msglist" aria-live="polite">'+messenger.messages.map(m=>'<div class="bubble '+(m.from==='customer'?'me':m.from==='system'?'system':'them')+'">'+(m.from==='maker'?'<b>'+esc(maker.name)+'</b><br>':m.from==='customer'?'<b>You</b><br>':'')+esc(m.text)+'<small>'+(m.from==='system'?'Halal Link':'Simulated · just now')+'</small></div>').join('')+'</div>';
+if(messenger.blocked)h+='<div class="sent" style="margin:12px"><b>Conversation blocked (simulated).</b><p class="muted">The matchmaker cannot message you here. Halal Link support/arbiter can still review the escrow record.</p><button class="btn secondary smallbtn" type="button" id="msgunblock">Unblock</button></div>';
+else{h+='<div class="msgcomposer"><div class="quick">'+['What is the next step?','Please update my family too.','When is the family meeting?','Thank you, please continue.'].map(q=>'<button type="button" data-quick="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>';
+h+='<form id="msgform"><label>Message '+esc(maker.name)+'<span class="msgrow"><textarea id="msgtext" rows="2" placeholder="Write respectfully. Do not share phone, email or payment links.">'+esc(messenger.draft)+'</textarea><button class="btn" type="submit">Send</button></span></label><p id="msgerror" class="error" role="alert"></p></form>';
+h+='<div class="actions"><button class="btn secondary smallbtn" type="button" id="msgreport">'+(messenger.reported?'✓ Reported to Halal Link (simulated)':'Report message')+'</button><button class="btn secondary smallbtn" type="button" id="msgblock">Block matchmaker</button><a class="btn secondary smallbtn" href="#brief">Back to brief &amp; escrow</a></div>';
+h+='<p class="muted">Guarded chat: wali/family included, contact details stay hidden until both sides say yes, and all payment stays in escrow. In this demo messages are not sent or stored.</p></div>'}
+h+='</div>';box.innerHTML=h;
+const list=$('msglist');if(list)list.scrollTop=list.scrollHeight;
+box.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const t=$('msgtext');if(t){t.value=b.dataset.quick;messenger.draft=t.value;t.focus()}});
+const form=$('msgform');if(form)form.onsubmit=e=>{e.preventDefault();const t=$('msgtext'),text=t.value.trim(),err=$('msgerror');
+if(!text){err.textContent='Please write a message first.';return}
+if(/(\+?\d[\d\s-]{7,}\d|[^\s]+@[^\s]+\.[^\s]+|whatsapp|telegram|instagram|snapchat|pay outside|bank transfer|payment link)/i.test(text)){err.textContent='For safety, do not share phone, email, social accounts or outside-payment details in Messenger. Keep contact and payment inside Halal Link.';return}
+messenger.messages.push({from:'customer',text});messenger.draft='';renderMessenger();
+setTimeout(()=>{if(messenger.blocked)return;messenger.messages.push({from:'maker',text:'Thank you — received. I will reply here with the next step and include your wali/family in the update. (Simulated reply)'});if(location.hash==='#messenger')renderMessenger()},900)};
+const mt=$('msgtext');if(mt)mt.oninput=()=>messenger.draft=mt.value;
+const repBtn=$('msgreport');if(repBtn)repBtn.onclick=()=>{messenger.reported=true;messenger.messages.push({from:'system',text:'Report sent to Halal Link (simulated). The arbiter/support can review this guarded conversation if there is a misunderstanding.'});renderMessenger()};
+const blk=$('msgblock');if(blk)blk.onclick=()=>{messenger.blocked=true;renderMessenger()};
+const unb=$('msgunblock');if(unb)unb.onclick=()=>{messenger.blocked=false;renderMessenger()}}
 function renderEscrow(){const box=$('escrowbox');if(!box)return;const sum=escrow.miles.reduce((x,m)=>x+(+m.amount||0),0);const t=escTotals();
 const status=escrow.funded?'Escrow funded (simulated)':escrow.paymentStage==='card'?'Card payment (simulated)':!chosen?'Choose a matchmaker':!escrow.customerAgree||!escrow.makerAgree?'Agree milestones, then fund escrow':'Ready for card payment';
 let h='<p><span class="status">'+esc(status)+'</span></p>';
@@ -258,9 +315,9 @@ const rv=reviewState();
 if(escrow.funded&&t.released>0){
 const makerName=chosen?esc(chosen):'the matchmaker';
 if(rv.status==='submitted'){
-h+='<div class="sent" id="reviewbox" style="margin:14px 0"><h4 id="reviewheading" tabindex="-1" style="margin:0 0 6px">✓ Your review of '+makerName+' (simulated)</h4><p><span class="reviewstars" aria-hidden="true">'+starText(rv.rating)+'</span> <b>'+rv.rating+' out of 5</b></p>'+(rv.text?'<p>“'+esc(rv.text)+'”</p>':'<p class="muted">No written recommendation — that is fine, it was optional.</p>')+'<p class="muted">Thank you. In this demo the review is not published or stored. In the real service it would be checked before appearing on the matchmaker\'s profile, so future customers can choose with more confidence.</p><div class="actions"><button class="btn secondary smallbtn" type="button" id="reviewedit">Edit review</button><button class="btn secondary smallbtn" type="button" id="reviewremove">Remove review</button></div></div>'}
+h+='<div class="sent" id="reviewbox" style="margin:14px 0"><h4 id="reviewheading" tabindex="-1" style="margin:0 0 6px">✓ Your review of '+makerName+' (simulated)</h4><p><span class="reviewstars" aria-hidden="true">'+starText(rv.rating)+'</span> <b>'+rv.rating+' out of 5</b></p>'+(rv.text?'<p>“'+esc(rv.text)+'”</p>':'<p class="muted">No written recommendation — that is fine, it was optional.</p>')+'<p class="muted">Thank you. In this demo the review is not published or stored. In the real service it would be checked before appearing on the matchmaker\'s profile, so future customers can choose with more confidence.</p><div class="actions"><button class="btn secondary smallbtn" type="button" id="reviewedit">Edit review</button><button class="btn secondary smallbtn" type="button" id="reviewremove">Remove review</button><button class="btn smallbtn" type="button" id="reviewmessenger">Continue to Messenger →</button></div></div>'}
 else if(rv.status==='skipped'){
-h+='<div class="card" id="reviewbox" style="margin:14px 0"><h4 id="reviewheading" tabindex="-1" style="margin:0 0 6px">Review skipped — no problem</h4><p class="muted">Reviewing '+makerName+' is completely optional and skipping does not affect the escrow payment. You can still leave one later if you change your mind.</p><button class="btn secondary smallbtn" type="button" id="reviewopen">Leave a review (optional)</button></div>'}
+h+='<div class="card" id="reviewbox" style="margin:14px 0"><h4 id="reviewheading" tabindex="-1" style="margin:0 0 6px">Review skipped — no problem</h4><p class="muted">Reviewing '+makerName+' is completely optional and skipping does not affect the escrow payment. You can still leave one later if you change your mind.</p><div class="actions"><button class="btn secondary smallbtn" type="button" id="reviewopen">Leave a review (optional)</button><button class="btn smallbtn" type="button" id="reviewmessenger">Continue to Messenger →</button></div></div>'}
 else{
 h+='<div class="reviewbox" id="reviewbox"><h4 id="reviewheading" tabindex="-1" style="margin:0 0 6px">Optional: review '+makerName+'</h4><p>Escrow money has been released. If you want to, rate '+makerName+' from <b>1 to 5 stars</b> and write a recommendation. <b>Only if you want</b> — you can also skip this completely. Your choice never changes the payment.</p>';
 h+='<fieldset><legend>Your rating</legend><div class="stars" role="group" aria-label="Rate the matchmaker from 1 to 5 stars">'+[1,2,3,4,5].map(n=>'<button class="starbtn'+(n<=rv.rating?' on':'')+'" type="button" data-review-star="'+n+'" aria-pressed="'+(rv.rating===n)+'" aria-label="'+n+' out of 5 stars">'+(n<=rv.rating?'★':'☆')+'</button>').join('')+'</div><p class="muted" role="status">'+(rv.rating?rv.rating+' out of 5 selected.':'Choose 1 to 5 stars — for example 3 out of 5 or 5 out of 5 — or skip below.')+'</p></fieldset>';
@@ -329,8 +386,9 @@ box.querySelectorAll('input[name^="arbiter-"]').forEach(inp=>inp.onchange=()=>{e
 act('data-arbiter-decide',b=>{const m=escrow.miles[+b.dataset.arbiterDecide];m.status=m.arbiterChoice||'split';m.arbiterDecision=true;m.arbiterStage='decided';renderEscrow();const rv2=reviewState();if(escTotals().released>0&&rv2.status==='none'&&!rv2.prompted){rv2.prompted=true;scrollToReview()}});
 box.querySelectorAll('[data-review-star]').forEach(b=>b.onclick=()=>{const rt0=$('reviewtext');if(rt0)reviewState().text=rt0.value;reviewState().rating=+b.dataset.reviewStar;renderEscrow()});
 const reviewText=$('reviewtext');if(reviewText)reviewText.oninput=()=>{reviewState().text=reviewText.value};
-const reviewSubmit=$('reviewsubmit');if(reviewSubmit)reviewSubmit.onclick=()=>{const rv2=reviewState();const rt0=$('reviewtext');if(rt0)rv2.text=rt0.value.trim();if(!rv2.rating){const e=$('reviewerror');if(e)e.textContent='Please choose 1 to 5 stars first — or tap “Skip — no review” if you do not want to review.';return}rv2.status='submitted';renderEscrow();scrollToReview()};
-const reviewSkip=$('reviewskip');if(reviewSkip)reviewSkip.onclick=()=>{reviewState().status='skipped';renderEscrow();scrollToReview()};
+const reviewSubmit=$('reviewsubmit');if(reviewSubmit)reviewSubmit.onclick=()=>{const rv2=reviewState();const rt0=$('reviewtext');if(rt0)rv2.text=rt0.value.trim();if(!rv2.rating){const e=$('reviewerror');if(e)e.textContent='Please choose 1 to 5 stars first — or tap “Skip — no review” if you do not want to review.';return}rv2.status='submitted';renderEscrow();goMessenger('Review submitted — thank you. You can now continue talking with your matchmaker here in Messenger.')};
+const reviewSkip=$('reviewskip');if(reviewSkip)reviewSkip.onclick=()=>{reviewState().status='skipped';renderEscrow();goMessenger('Review skipped — no problem. You can now continue talking with your matchmaker here in Messenger.')};
+const reviewMessenger=$('reviewmessenger');if(reviewMessenger)reviewMessenger.onclick=()=>goMessenger('Welcome to Messenger — continue with your matchmaker here.');
 const reviewOpen=$('reviewopen');if(reviewOpen)reviewOpen.onclick=()=>{reviewState().status='none';renderEscrow();scrollToReview()};
 const reviewEdit=$('reviewedit');if(reviewEdit)reviewEdit.onclick=()=>{reviewState().status='none';renderEscrow();scrollToReview()};
 const reviewRemove=$('reviewremove');if(reviewRemove)reviewRemove.onclick=()=>{escrow.review={rating:0,text:'',status:'skipped',prompted:true};renderEscrow();scrollToReview()};
@@ -341,8 +399,8 @@ $('briefstatus').textContent=closed?'● Closed — not accepting proposals':cho
 $('closebrief').textContent=closed?'Reopen brief':'Close brief'}
 $('f').addEventListener('submit',e=>{e.preventDefault();
 const v=id=>$(id).value.trim();
-$('text').value=['Halal Link marriage brief',...[['Headline','headline'],['Written by','who'],['Age','age'],['Man or woman','sex'],['City','city'],['Wali or family','wali'],['Languages','lang'],['Escrow budget','budget'],['Scope','scope'],['Timeline','timeline'],['What matters','values'],['Deal-breakers','no']].map(([l,i])=>l+': '+($(i).value||'none')),'Escrow: budget funded by card into escrow (simulated in demo), held in escrow and released milestone by milestone only when both sides agree (matchmaker ready to be paid, customer ready to pay); if there is a misunderstanding, the Halal Link arbiter hears both sides and decides how the held money is released, refunded or split. After release, the customer may optionally leave a 1-5 star review and recommendation, or skip it.','The person getting married agrees to this search.'].join('\n');
-$('said').textContent='';$('forgot').textContent='';$('sentbox').hidden=true;closed=false;chosen='';
+$('text').value=['Halal Link marriage brief',...[['Headline','headline'],['Written by','who'],['Age','age'],['Man or woman','sex'],['City','city'],['Wali or family','wali'],['Languages','lang'],['Escrow budget','budget'],['Scope','scope'],['Timeline','timeline'],['What matters','values'],['Deal-breakers','no']].map(([l,i])=>l+': '+($(i).value||'none')),'Escrow: budget funded by card into escrow (simulated in demo), held in escrow and released milestone by milestone only when both sides agree (matchmaker ready to be paid, customer ready to pay); if there is a misunderstanding, the Halal Link arbiter hears both sides and decides how the held money is released, refunded or split. After release, the customer may optionally leave a 1-5 star review and recommendation, or skip it, then continues in the guarded Messenger chat with the matchmaker and wali/family included.','The person getting married agrees to this search.'].join('\n');
+$('said').textContent='';$('forgot').textContent='';$('sentbox').hidden=true;closed=false;chosen='';messenger={for:'',messages:[],blocked:false,reported:false,draft:''};
 try{$('remember').checked?localStorage.setItem('hl-brief',JSON.stringify(Object.fromEntries(fields.map(i=>[i,$(i).value])))):localStorage.removeItem('hl-brief')}catch(x){}
 const city=v('city')||'your city',lang=v('lang')||'your languages',budget=v('budget'),scope=v('scope'),timeline=v('timeline');
 const headline=v('headline')||('Marriage search in '+city+' — '+(v('age')?v('age')+'-year-old ':'')+v('sex').toLowerCase()+', '+timeline.toLowerCase());
@@ -385,7 +443,7 @@ function copier(btn,box,msg,after){$(btn).onclick=()=>{const fail=()=>{$(box).se
 try{navigator.clipboard.writeText($(box).value).then(()=>{$(msg).textContent=after?'Copied ✓ Now review proposals ↓':'Copied';if(after)after()},fail)}catch(e){fail()}}}
 copier('copy','text','said',()=>{tab('proposals');setTimeout(()=>$('tab-proposals').scrollIntoView({behavior:'smooth',block:'start'}),60)});copier('mcopy','mtext','msaid');
 $('m').addEventListener('submit',e=>{e.preventDefault();
-$('mtext').value=['Halal Link matchmaker application',...[['Name','mname'],['City','mcity'],['Languages','mlang'],['Experience','mexp']].map(([l,i])=>l+': '+($(i).value||'to be agreed')),'','Future packages: '+($('mpkginterest').checked?'Interested in creating packages when they launch (not active yet).':'Not stated.'),'Customers fund the agreed budget by card into escrow; I am paid by mutually agreed milestones only when both sides agree to release each milestone; until then the money stays held in escrow. If there is a misunderstanding, I accept the Halal Link arbiter hearing both sides, reviewing the agreed milestone and evidence, and deciding whether that milestone is released, refunded or split. After escrow release, the customer may optionally rate me 1-5 stars and write a recommendation if they want to; reviewing is their choice and never changes the payment.'].join('\n');
+$('mtext').value=['Halal Link matchmaker application',...[['Name','mname'],['City','mcity'],['Languages','mlang'],['Experience','mexp']].map(([l,i])=>l+': '+($(i).value||'to be agreed')),'','Future packages: '+($('mpkginterest').checked?'Interested in creating packages when they launch (not active yet).':'Not stated.'),'Customers fund the agreed budget by card into escrow; I am paid by mutually agreed milestones only when both sides agree to release each milestone; until then the money stays held in escrow. If there is a misunderstanding, I accept the Halal Link arbiter hearing both sides, reviewing the agreed milestone and evidence, and deciding whether that milestone is released, refunded or split. After escrow release, the customer may optionally rate me 1-5 stars and write a recommendation if they want to; reviewing is their choice and never changes the payment. After the review, we continue in Halal Link Messenger, a guarded chat with wali/family included; no contact details or outside payment.'].join('\n');
 $('msaid').textContent='';$('mout').hidden=false;$('mout').scrollIntoView()});
 const steps=[['The brief','Maryam, 27, and her father Murad describe what matters: regular prayer, kindness, and staying near family.'],
 ['The matchmaker talks','Amina speaks with Maryam alone and then with her family, to make sure the wishes are Maryam\'s own.'],
@@ -405,6 +463,7 @@ let c={};try{c=JSON.parse(localStorage.getItem('hl-pilot'))||{}}catch(e){}
 function draw(){$('counts').innerHTML=goals.map(([k,n,g])=>`<div class="card"><div class="count"><div>${n}<br><b>${+c[k]||0}</b> of ${g}</div><div><button data-k="${k}" data-d="-1" aria-label="Remove one: ${n}">−</button> <button data-k="${k}" data-d="1" aria-label="Add one: ${n}">+</button></div></div><progress max="${g}" value="${+c[k]||0}"></progress></div>`).join('')}
 $('counts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;c[k]=Math.max(0,(+c[k]||0)+ +b.dataset.d);try{localStorage.setItem('hl-pilot',JSON.stringify(c))}catch(x){}draw();$('counts').querySelector(`[data-k="${k}"][data-d="${b.dataset.d}"]`).focus()};
 draw();
+renderMessenger();
 </script>
 </body>
 </html>
