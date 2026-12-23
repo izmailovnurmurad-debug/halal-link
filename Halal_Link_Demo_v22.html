@@ -110,6 +110,27 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:4px}
 .bottomnav a{flex:1;text-align:center;color:var(--fg);text-decoration:none;font-size:.76rem;font-weight:700;padding:7px 2px;border-radius:12px}.bottomnav a span{display:block;font-size:1.25rem}.bottomnav a[aria-current]{background:var(--green);color:var(--on)}}
 @media(max-width:460px){.filters{grid-template-columns:1fr}.searchbox{order:3;flex-basis:100%}}
+
+/* two-way proposals + full messenger */
+.viewtoggle{display:flex;gap:4px;background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:4px}
+.viewtoggle button{border:0;background:transparent;color:var(--fg);border-radius:999px;padding:8px 14px;font:700 .9rem var(--sans);cursor:pointer}
+.viewtoggle button[aria-pressed=true]{background:var(--green);color:var(--on)}
+.navbadge{display:inline-block;background:#b42318;color:#fff;border-radius:999px;min-width:20px;text-align:center;padding:0 6px;font-size:.75rem;font-weight:800;margin-left:4px}
+.propTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.propTabs button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 14px;font:700 .92rem var(--sans);cursor:pointer}
+.propTabs button[aria-selected=true]{background:var(--green);color:var(--on)}
+.arrival{border:2px solid var(--gold);background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
+.propstatus{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:800;background:var(--bg);border:1px solid var(--gold)}
+.propstatus.new{background:#b42318;color:#fff;border-color:#b42318}
+.coverletter{background:var(--card);border-left:4px solid var(--gold);border-radius:10px;padding:12px;margin:10px 0}
+.msggrid{display:grid;grid-template-columns:330px 1fr;gap:12px;align-items:start}
+.convlist{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px}
+.conv{margin-bottom:8px}.conv .preview{display:block;color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.conv .when{margin-left:auto;color:var(--muted);font-size:.78rem;white-space:nowrap}
+.presence{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9aa39e;margin-right:5px}.presence.on{background:#1a9e54}
+.threadtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.makerbrief{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;margin-bottom:10px}
+@media(max-width:760px){.msggrid{grid-template-columns:1fr}.msggrid.threadopen .convlist{display:none}.msggrid:not(.threadopen) .threadpane{display:none}.conv .preview{max-width:150px}}
 </style>
 </head>
 <body>
@@ -117,8 +138,9 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 <header class="topbar">
 <div class="toprow"><div class="brand">Halal Link<small>Prototype v22 · simulated demo</small></div>
 <form class="searchbox" id="globalsearch" role="search"><label class="muted" style="position:absolute;left:-9999px" for="searchinput">Search matchmakers</label><input id="searchinput" type="search" placeholder="Search matchmakers by city, language or name…" autocomplete="off"><button class="btn smallbtn" type="submit">Search</button></form>
+<div class="viewtoggle" role="group" aria-label="View as"><button type="button" id="viewCustomerBtn" aria-pressed="true">Customer</button><button type="button" id="viewMakerBtn" aria-pressed="false">Matchmaker</button></div>
 <button class="iconbtn" id="bell" type="button" aria-label="Notifications" aria-expanded="false">🔔<span class="badge" id="bellcount">1</span></button></div>
-<nav aria-label="Main"><a href="#brief">Your brief</a><a href="#matchmakers">Matchmakers</a><a href="#proposals">Proposals</a><a href="#messenger">Messenger</a><a href="#contracts">Contracts</a><a href="#safety">Safety</a><a href="#pilot">Pilot</a><a href="#home">Home</a><a href="#example">Example</a></nav>
+<nav aria-label="Main"><a href="#brief">Your brief</a><a href="#matchmakers">Matchmakers</a><a href="#proposals">Proposals<span class="navbadge" id="navPropBadge" hidden>0</span></a><a href="#messenger">Messenger<span class="navbadge" id="navMsgBadge" hidden>0</span></a><a href="#contracts">Contracts</a><a href="#safety">Safety</a><a href="#pilot">Pilot</a><a href="#home">Home</a><a href="#example">Example</a></nav>
 <div class="notif" id="notifpanel" hidden><h3>Notifications <span class="muted">(simulated)</span></h3><ul id="notiflist"></ul><button class="btn secondary smallbtn" id="notifclear" type="button">Mark all read</button></div>
 <p class="muted" style="margin:4px 0 0">Pre-launch demo. No real users, payments or verification yet. All people fictional/simulated.</p>
 </header>
@@ -142,7 +164,7 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 <section id="v-brief">
 <div class="heroDash">
 <h2>What do you want to do today?</h2>
-<p class="muted">A friendly workspace for your marriage search — post a brief, compare matchmaker proposals, agree milestones, fund escrow safely, and talk in guarded Messenger with family included.</p>
+<p class="muted">Matchmakers send you proposals. You compare, message, then choose one. Money stays in escrow until both agree. Parents and wali are welcome in guarded Messenger.</p>
 <div class="bigactions">
 <a class="bigaction" href="#brief" id="dash-post"><span class="ico">📝</span><b>Post a marriage brief</b><span>Tell matchmakers who you are seeking. Takes about 2 minutes.</span></a>
 <a class="bigaction" href="#matchmakers"><span class="ico">🤝</span><b>Find a matchmaker</b><span>Search by city and language, save favourites, invite them to your brief.</span></a>
@@ -209,7 +231,7 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 </div>
 <div id="tab-proposals" hidden>
 <h3>Proposals for your brief</h3>
-<p class="muted">Simulated proposals matched by location and language. All people are invented examples — no real matchmaker receives anything in this demo.</p>
+<p class="muted">Matchmakers send you proposals for your brief, matched by location and language. Compare, message, shortlist, then choose one. Simulated — all people are invented examples.</p><div id="briefPropArrival"></div>
 <div id="proposals"></div>
 <div id="sentbox" class="sent" hidden></div>
 <p><a class="btn secondary" href="#matchmakers">See all matchmakers</a> <a href="#safety" style="color:inherit">Read safety rules first</a></p>
@@ -264,12 +286,39 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 </section>
 
 <section id="v-proposals" hidden>
-<h2>Proposals</h2>
-<p class="muted">Like a marketplace inbox: compare each matchmaker's plan, budget and timeline. Shortlist the best, archive the rest, message safely, then choose one to start a contract. Simulated — all people invented.</p>
+<div id="customerProposalsWrap">
+<h2>Proposals sent to you</h2>
+<p class="muted">Matchmakers send you proposals for your marriage brief — like a marketplace inbox. You compare, message, then choose one. Money stays in escrow until both agree. Simulated — all people invented.</p>
+<div id="propArrival"></div>
+<div class="propTabs" id="propTabs" role="tablist" aria-label="Proposal filters"></div>
 <div id="proposalinbox"></div>
 <h3>Compare shortlisted</h3>
 <div class="compare" id="comparebox"></div>
 <div class="sent" id="proposalchosen" hidden></div>
+</div>
+<div id="makerWorkspace" hidden>
+<h2>Matchmaker workspace <span class="muted">(demo view)</span></h2>
+<p class="muted">This is the other side of the marketplace: matchmakers browse open marriage briefs, send proposals to customers, answer invites, and talk in guarded Messenger. Briefs are fictional and privacy-safe — no private names, photos or contact details.</p>
+<div id="makerConfirm"></div>
+<h3>Open marriage briefs</h3>
+<div id="makerBriefs"></div>
+<form id="makerProposalForm" class="card">
+<h3>Send a proposal to the customer</h3>
+<label>Send as matchmaker<select id="mpMaker"></select></label>
+<label>For brief<select id="mpBrief"></select></label>
+<label>Your proposed budget<select id="mpBudget"><option>$100</option><option selected>$300</option><option>$500</option></select></label>
+<label>Timeline<select id="mpTimeline"><option>Under 1 month</option><option selected>1–3 months</option><option>3–6 months</option><option>6+ months</option></select></label>
+<label>Cover message to the customer<textarea id="mpCover" rows="4">Assalamu alaikum. I would be honoured to help your family. I meet both sides separately first, check consent carefully, and arrange introductions only with wali/family present.</textarea></label>
+<label>Questions for the customer<textarea id="mpQuestions" rows="2">Which city should the introduction happen in, and who from the family will join our first call?</textarea></label>
+<p class="hint">Your proposal will include milestones that add up to your budget. The customer funds escrow by card only after choosing you and agreeing milestones together. No payment or contact detail outside Halal Link.</p>
+<button class="btn" type="submit" id="mpSubmit">Send proposal (simulated)</button>
+</form>
+<h3>My proposals</h3>
+<div id="myProposals"></div>
+<h3>Invites received from customers</h3>
+<div id="makerInvites"></div>
+<div class="actions"><button class="btn secondary" type="button" id="backToCustomer">← Back to customer view</button><a class="btn" href="#messenger">Open Messenger</a></div>
+</div>
 </section>
 
 <section id="v-contracts" hidden>
@@ -280,7 +329,7 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 
 <section id="v-messenger" hidden>
 <h2 id="messengerheading" tabindex="-1">Messenger</h2>
-<p class="muted">Permanent tab · Guarded customer–matchmaker chat (simulated). Wali/family included. Keep payment inside escrow and contact details inside Halal Link until both sides say yes.</p>
+<p class="muted">Your full inbox, always here — every matchmaker who sent a proposal, was invited, or was hired, plus Halal Link support. Guarded chat with wali/family included. Keep payment inside escrow and contact details inside Halal Link until both sides say yes. Example conversations are labelled demo; real conversations start after a proposal or invite.</p>
 <div id="messengerbox"></div>
 </section>
 
@@ -301,7 +350,7 @@ nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}nav
 <div class="card"><h3>Founder: Nurmurad Izmailov</h3><p><b>Future opportunity for matchmakers:</b> packages are not active yet — first we develop the network of trusted matchmakers. Later, matchmakers will be able to create packages with their price, delivery time and exactly what they offer. This shows matchmakers what the platform is for, and shows accelerators and investors where we are heading: a brief-first marketplace where families post what they need and trusted matchmakers respond.</p><p><b>Halal Link as arbiter:</b> when a customer and matchmaker misunderstand or disagree, our platform arbiter hears both sides, reviews the agreed milestones and evidence, and decides how the held escrow is released, refunded or split — so neither side has to chase the other for money.</p></div>
 </section>
 </main>
-<nav class="bottomnav" aria-label="Mobile"><a href="#brief"><span>📝</span>Brief</a><a href="#matchmakers"><span>🤝</span>Matchmakers</a><a href="#proposals"><span>💌</span>Proposals</a><a href="#messenger"><span>💬</span>Messages</a><a href="#contracts"><span>📄</span>Contracts</a></nav>
+<nav class="bottomnav" aria-label="Mobile"><a href="#brief"><span>📝</span>Brief</a><a href="#matchmakers"><span>🤝</span>Matchmakers</a><a href="#proposals"><span>💌</span>Proposals<span class="navbadge" id="bottomPropBadge" hidden>0</span></a><a href="#messenger"><span>💬</span>Messages<span class="navbadge" id="bottomMsgBadge" hidden>0</span></a><a href="#contracts"><span>📄</span>Contracts</a></nav>
 <script>
 const $=id=>document.getElementById(id),views=['home','example','brief','matchmakers','proposals','contracts','messenger','safety','pilot'];
 function show(){let v=location.hash.slice(1);if(!views.includes(v))v='brief';
@@ -651,7 +700,241 @@ $('savedraft').onclick=()=>{try{localStorage.setItem('hl-brief',JSON.stringify(O
 $('dash-post').onclick=()=>setTimeout(()=>$('f').scrollIntoView({behavior:'smooth'}),60);
 showWiz(1);renderMakers();renderProposals();renderContracts();renderNotifs();updateJourney();
 
-renderMessenger();
+
+/* Two-way proposals + full Messenger (Upwork-style) */
+makers.push(
+{name:'Fatima',rating:'★4.9',ratingNum:4.9,reviews:19,success:97,title:'Matchmaker for families & wali · London',city:'London',langs:['English'],specs:['Families & wali','Women & parents'],response:'Usually replies same day',starting:300,about:'Calm, organised introductions for families who want wali involved from the first call.',how:'1) Family call 2) Must-haves agreed together 3) Shortlist with reasons 4) Wali-present meeting.',quote:'I keep families informed at every step and never rush a decision.',reviewList:[['★★★★★','Clear, kind and organised. (fictional review)']]},
+{name:'Bilal',rating:'★4.7',ratingNum:4.7,reviews:15,success:94,title:'Matchmaker for professionals abroad · Remote',city:'Remote',langs:['English','Turkish'],specs:['Professionals abroad','Family meetings'],response:'Usually replies in 1–2 days',starting:100,about:'Helps professionals abroad involve family early, with video introductions across time zones.',how:'1) Video call with family 2) Search by city/language 3) Family video introduction 4) Feedback after every step.',quote:'Family first, even across time zones — clear updates, no pressure.',reviewList:[['★★★★★','Honest timelines and good communication. (fictional review)']]});
+let viewMode='customer',propFilter='All',proposals=[],propSeq=0,arrivalMsg='',sentByMe=[];
+let conversations={},activeThread='Amina',msgSearch='',msgThreadOpen=false,msgShowArchived=false;
+const openBriefs=[
+{title:'Seeking a husband in London — family involved',city:'London',langs:'English, Russian',budget:'$300',timeline:'1–3 months',summary:'Woman, 27. Kind, prays regularly, wants children, happy to stay near family. Wali involved. No photo shared yet.'},
+{title:'Seeking a wife — professional abroad, family video meetings',city:'Remote',langs:'English, Turkish',budget:'$500',timeline:'3–6 months',summary:'Man, 31, living abroad for work. Family involved from the start. Open to moving for the right marriage.'},
+{title:'Parents seeking for their daughter in Birmingham',city:'Birmingham',langs:'English, Russian',budget:'$300',timeline:'1–3 months',summary:'Parents writing with their daughter’s agreement. Gentle pace, wali present at every meeting, no pressure.'}];
+let makerInvites=[{maker:'Amina',brief:'Seeking a husband in London — family involved',status:'New'},{maker:'Maryam',brief:'Parents seeking for their daughter in Birmingham',status:'New'}];
+const makerByName=n=>makers.find(m=>m.name===n)||{name:n,rating:'',ratingNum:0,reviews:0,city:'Halal Link',langs:['English'],title:'Support & arbiter',response:'',starting:300,specs:[],about:'',how:'',quote:''};
+const budgetNum=b=>parseInt(String(b).replace(/[^0-9]/g,''),10)||300;
+function makeProposal(m,opts){opts=opts||{};const budget=opts.budget||currentBudget||money(m.starting);const scope=opts.scope||currentScope;
+return{id:'p'+(++propSeq),maker:m.name,budget,timeline:opts.timeline||currentTimeline,scope,
+cover:opts.cover||('Assalamu alaikum. I read your brief and I would be honoured to help your family. '+m.quote+' I will keep you and your wali/family updated here in Messenger at every step.'),
+plan:(m.how||'').split(/\s*\d\)\s*/).filter(Boolean),
+miles:defaultMiles(budgetNum(budget),scope),
+questions:opts.questions||'Which city should the introduction happen in, and who from the family will join our first call?',
+expiry:opts.expiry||'Please respond within 3 days (simulated)',created:opts.created||'Just now',
+status:opts.status||'New',unread:opts.unread!==false,source:opts.source||'proposal',briefTitle:opts.briefTitle||''}}
+function ensureThread(name,opts){opts=opts||{};if(!conversations[name]){const m=makerByName(name);
+conversations[name]={name,unread:0,archived:false,muted:false,blocked:false,reported:false,draft:'',online:opts.online!==false,lastTime:opts.lastTime||'now',messages:opts.messages||[{from:'system',text:'Guarded Messenger thread with '+name+' (demo). Wali/family are included. No photo or contact detail until both sides say yes.'}]}}
+return conversations[name]}
+function addMsg(name,from,text){const c=ensureThread(name);c.messages.push({from,text});c.lastTime='now';
+if(from!=='customer'&&!(location.hash==='#messenger'&&activeThread===name&&msgThreadOpen))c.unread++;
+updateBadges();return c}
+function seedConversations(){
+ensureThread('Amina',{lastTime:'2h',messages:[{from:'system',text:'Demo conversation — Amina sent a proposal for your brief. Wali/family are included.'},{from:'maker',text:'Assalamu alaikum. I read your brief and sent my proposal. I meet both families separately first, then arrange a wali-present introduction.'},{from:'customer',text:'Wa alaikum assalam, thank you. Please update my family too.'},{from:'maker',text:'Of course. I will explain every step here before anything is shared.'}]});
+conversations.Amina.unread=1;
+ensureThread('Maryam',{lastTime:'5h',messages:[{from:'system',text:'Demo conversation — Maryam sent a proposal for your brief.'},{from:'maker',text:'Assalamu alaikum. I speak with the woman and her wali first, and share no photo until both sides say yes.'}]});
+conversations.Maryam.unread=1;
+ensureThread('Yusuf',{online:false,lastTime:'1d',messages:[{from:'system',text:'Demo conversation — Yusuf sent a proposal for your brief.'},{from:'maker',text:'Assalamu alaikum. Family video meetings first; imam involved at the nikah stage.'}]});
+ensureThread('Fatima',{lastTime:'1d',messages:[{from:'system',text:'Demo conversation — Fatima sent a proposal for your brief.'},{from:'maker',text:'Assalamu alaikum. I keep families informed at every step and never rush a decision.'}]});
+conversations.Fatima.unread=1;
+ensureThread('Halal Link Support',{lastTime:'now',messages:[{from:'system',text:'Halal Link support & arbiter thread (demo).'},{from:'maker',text:'Assalamu alaikum, this is Halal Link support. If there is ever a misunderstanding about a milestone, our arbiter hears both sides here and decides how the held escrow is released, refunded or split.'}]});
+conversations['Halal Link Support'].unread=1}
+function seedProposals(){proposals=[makeProposal(makerByName('Amina'),{created:'2 hours ago'}),
+makeProposal(makerByName('Maryam'),{created:'5 hours ago',status:'Shortlisted'}),makeProposal(makerByName('Yusuf'),{created:'Yesterday',status:'Interviewing',unread:false,budget:'$500'}),
+makeProposal(makerByName('Fatima'),{created:'Yesterday'})];
+shortlisted.add('Maryam');arrivalMsg='Example inbox: 4 matchmakers sent proposals. Post your brief and proposals will match your city and language.'}
+function updateBadges(){const pu=proposals.filter(p=>p.unread&&p.status==='New').length;
+const mu=Object.values(conversations).reduce((a,c)=>a+(c.archived?0:c.unread),0);
+[['navPropBadge',pu],['bottomPropBadge',pu],['navMsgBadge',mu],['bottomMsgBadge',mu]].forEach(([id,n])=>{const el=$(id);if(el){el.textContent=n;el.hidden=!n}})}
+const _notify=notify;
+notify=function(text,target){notifications.unshift({text,read:false,target:target||''});renderNotifs();updateBadges();
+if(chosen&&/Escrow funded|Escrow released|Milestone submitted|Review submitted|Review skipped/.test(text))addMsg(chosen,'system',text)};
+renderNotifs=function(){const n=notifications.filter(x=>!x.read).length;const b=$('bellcount');if(b){b.textContent=n;b.hidden=!n}
+const list=$('notiflist');if(!list)return;
+list.innerHTML=notifications.length?notifications.map((x,i)=>'<li><button class="btn secondary smallbtn" type="button" data-notif="'+i+'" style="text-align:left">'+(x.read?'':'<b>New:</b> ')+esc(x.text)+'</button></li>').join(''):'<li class="muted">No notifications yet.</li>';
+list.querySelectorAll('[data-notif]').forEach(btn=>btn.onclick=()=>{const x=notifications[+btn.dataset.notif];x.read=true;renderNotifs();$('notifpanel').hidden=true;
+const t=x.target||'';if(t.startsWith('messenger:'))openThread(t.slice(10));else if(t)location.hash=t})};
+function proposalCardFull(p){const m=makerByName(p.maker);const isShort=shortlisted.has(p.maker);
+return '<article class="proposal"><div class="top" style="display:flex;gap:10px;align-items:flex-start"><span class="avatar">'+esc(p.maker[0])+'</span><div class="grow"><h4 style="margin:0">'+esc(p.maker)+' <span class="muted">(invented example)</span> <span class="propstatus '+(p.status==='New'?'new':'')+'">'+esc(p.status)+(p.unread&&p.status==='New'?' · unread':'')+'</span></h4><p style="margin:0">'+starsLine(m)+'</p><p class="muted" style="margin:0">📍 '+esc(m.city)+' · 🗣 '+esc(m.langs.join(', '))+' · ⏱ '+esc(m.response)+' · Sent '+esc(p.created)+'</p></div></div>'
++'<div class="coverletter"><b>Proposal message from '+esc(p.maker)+':</b><p style="margin:6px 0 0">“'+esc(p.cover)+'”</p></div>'
++'<p><b>Proposed budget:</b> '+esc(p.budget)+' into escrow · <b>Timeline:</b> '+esc(p.timeline)+' · <b>Scope:</b> '+esc(p.scope)+'<br><span class="muted">'+esc(p.expiry)+'</span></p>'
++'<p style="margin-bottom:4px"><b>What '+esc(p.maker)+' will do:</b></p><ol>'+p.plan.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'
++'<p class="muted"><b>Proposed milestones:</b> '+p.miles.map(x=>esc(x.title)+' — '+money(x.amount)).join(' · ')+'</p>'
++'<p><b>Question for you:</b> '+esc(p.questions)+'</p>'
++'<div class="actions"><button class="btn smallbtn" type="button" data-hire="'+p.id+'" '+(chosen&&chosen!==p.maker?'disabled':'')+'>'+(chosen===p.maker?'✓ Hired':'Hire '+esc(p.maker))+'</button>'
++'<button class="btn secondary smallbtn" type="button" data-pmsg="'+p.id+'">💬 Message</button>'
++'<button class="btn secondary smallbtn" type="button" data-pshort="'+p.id+'" aria-pressed="'+isShort+'">'+(isShort?'♥ Shortlisted':'♡ Shortlist')+'</button>'
++'<button class="btn secondary smallbtn" type="button" data-pcompare="'+p.id+'">Compare</button>'
++'<button class="btn secondary smallbtn" type="button" data-pdecline="'+p.id+'">Decline politely</button>'
++'<button class="btn secondary smallbtn" type="button" data-pprofile="'+esc(p.maker)+'">View profile</button></div></article>'}
+function bindPropButtons(box){if(!box)return;
+box.querySelectorAll('[data-hire]').forEach(b=>b.onclick=()=>{const p=proposals.find(x=>x.id===b.dataset.hire);if(p){currentBudget=p.budget;currentTimeline=p.timeline;currentScope=p.scope;chooseMaker(p.maker,true)}});
+box.querySelectorAll('[data-pmsg]').forEach(b=>b.onclick=()=>{const p=proposals.find(x=>x.id===b.dataset.pmsg);if(p){p.unread=false;if(p.status==='New'||p.status==='Shortlisted')p.status='Interviewing';ensureThread(p.maker);openThread(p.maker);updateBadges()}});
+box.querySelectorAll('[data-pshort]').forEach(b=>b.onclick=()=>{const p=proposals.find(x=>x.id===b.dataset.pshort);if(!p)return;p.unread=false;
+if(shortlisted.has(p.maker)){shortlisted.delete(p.maker);if(p.status==='Shortlisted')p.status='New'}else{shortlisted.add(p.maker);if(p.status==='New')p.status='Shortlisted'}
+const a=$('act-shortlisted');if(a)a.textContent=shortlisted.size;renderProposals();renderBriefProposals();updateBadges()});
+box.querySelectorAll('[data-pcompare]').forEach(b=>b.onclick=()=>{const p=proposals.find(x=>x.id===b.dataset.pcompare);if(p){shortlisted.add(p.maker);if(p.status==='New')p.status='Shortlisted';p.unread=false;location.hash='proposals';renderProposals();setTimeout(()=>{const c=$('comparebox');if(c)c.scrollIntoView({behavior:'smooth'})},80)}});
+box.querySelectorAll('[data-pdecline]').forEach(b=>b.onclick=()=>{const p=proposals.find(x=>x.id===b.dataset.pdecline);if(!p)return;p.status='Declined';p.unread=false;shortlisted.delete(p.maker);archived.add(p.maker);
+addMsg(p.maker,'system','You declined '+p.maker+'’s proposal politely (simulated). Thank you for letting them know kindly.');
+notify('Proposal from '+p.maker+' declined politely (simulated).','proposals');renderProposals();renderBriefProposals();updateBadges()});
+box.querySelectorAll('[data-pprofile]').forEach(b=>b.onclick=()=>{location.hash='matchmakers';renderMakers();setTimeout(()=>showProfile(b.dataset.pprofile),80)})}
+function filteredProposals(){return proposals.filter(p=>{
+if(propFilter==='All')return p.status!=='Declined'&&p.status!=='Archived';
+if(propFilter==='Archived')return p.status==='Declined'||p.status==='Archived';
+if(propFilter==='Shortlisted')return shortlisted.has(p.maker);
+return p.status===propFilter})}
+renderProposals=function(){const wrap=$('customerProposalsWrap'),mw=$('makerWorkspace');
+if(wrap)wrap.hidden=viewMode!=='customer';if(mw)mw.hidden=viewMode!=='maker';
+if(viewMode==='maker'){renderMakerWorkspace();return}
+const tabs=$('propTabs');if(tabs){const counts={All:proposals.filter(p=>p.status!=='Declined'&&p.status!=='Archived').length,
+New:proposals.filter(p=>p.status==='New').length,Shortlisted:shortlisted.size,
+Interviewing:proposals.filter(p=>p.status==='Interviewing').length,
+Archived:proposals.filter(p=>p.status==='Declined'||p.status==='Archived').length};
+tabs.innerHTML=['All','New','Shortlisted','Interviewing','Archived'].map(t=>'<button type="button" role="tab" data-propfilter="'+t+'" aria-selected="'+(propFilter===t)+'">'+t+' ('+counts[t]+')</button>').join('');
+tabs.querySelectorAll('[data-propfilter]').forEach(b=>b.onclick=()=>{propFilter=b.dataset.propfilter;renderProposals()})}
+const arr=$('propArrival');if(arr)arr.innerHTML=arrivalMsg?'<div class="arrival"><b>💌 '+esc(arrivalMsg)+'</b><p class="muted" style="margin:6px 0 0">Matchmakers send you proposals. You compare, message, then choose one. Money stays in escrow until both agree.</p></div>':'';
+const box=$('proposalinbox');if(!box)return;const list=filteredProposals();
+box.innerHTML=(briefPosted?'':'<div class="card"><h3>Example proposals — post a brief to receive your own</h3><p>Matchmakers will send proposals matched by your city and language.</p><a class="btn" href="#brief">Post my brief</a></div>')
++(list.length?list.map(proposalCardFull).join(''):'<div class="card"><h3>No proposals in this tab</h3><p>Try another tab, edit your brief languages, or invite a matchmaker.</p><a class="btn" href="#matchmakers">Find a matchmaker</a></div>');
+bindPropButtons(box);renderCompare();
+const ch=$('proposalchosen');if(chosen){ch.hidden=false;ch.innerHTML='<h3>✓ You hired '+esc(chosen)+' (simulated)</h3><p>Next: agree milestones together, then fund escrow by card. Money stays held until both sides agree to release each milestone.</p><div class="actions"><a class="btn" href="#contracts">Open contract</a><button class="btn secondary" type="button" id="propgoescrow">Agree milestones →</button><button class="btn secondary" type="button" id="propmsgchosen">💬 Messenger</button></div>';
+const g=$('propgoescrow');if(g)g.onclick=()=>{location.hash='brief';tab('escrow')};
+const pm=$('propmsgchosen');if(pm)pm.onclick=()=>openThread(chosen)}else ch.hidden=true;
+updateBadges()};
+renderCompare=function(){const box=$('comparebox');if(!box)return;const list=proposals.filter(p=>shortlisted.has(p.maker));
+box.innerHTML=list.length?list.map(p=>{const m=makerByName(p.maker);return '<div class="card" style="margin:0"><h4>'+esc(p.maker)+'</h4><p>'+starsLine(m)+'</p><p class="muted">'+esc(m.city)+' · '+esc(m.langs.join(', '))+'</p><p><b>'+esc(p.budget)+'</b> proposed · '+esc(p.timeline)+'</p><p>'+esc(m.specs.join(' · '))+'</p><p class="muted">'+p.miles.map(x=>money(x.amount)).join(' + ')+' milestones</p><div class="actions"><button class="btn smallbtn" type="button" data-hire="'+p.id+'">Hire '+esc(p.maker)+'</button><button class="btn secondary smallbtn" type="button" data-pmsg="'+p.id+'">Message</button></div></div>'}).join('')
+:'<p class="muted">Tap ♡ Shortlist on proposals and they will appear here side by side.</p>';bindPropButtons(box)};
+function renderBriefProposals(){const box=$('proposals');if(!box||!briefPosted)return;
+const arr=$('briefPropArrival');if(arr)arr.innerHTML=arrivalMsg?'<div class="arrival"><b>💌 '+esc(arrivalMsg)+'</b></div>':'';
+box.innerHTML=proposals.length?proposals.filter(p=>p.status!=='Declined'&&p.status!=='Archived').map(proposalCardFull).join('')
+:'<p class="card">No example matchmaker shares your brief languages yet. Edit the brief to English, Russian or Turkish to try the demo flow.</p>';
+bindPropButtons(box)}
+const _chooseMaker=chooseMaker;
+chooseMaker=function(name,goContract){proposals.forEach(p=>{if(p.maker===name){p.status='Hired';p.unread=false}});
+_chooseMaker(name,goContract);ensureThread(name);
+addMsg(name,'system','You hired '+name+' for your brief (simulated). Next: agree milestones together, then fund escrow by card. Money stays held until both agree to release each milestone.');
+addMsg(name,'maker','Thank you for choosing me. Let us agree the milestones together here, with your wali/family included, before any escrow is funded.');
+renderProposals();renderBriefProposals();updateBadges()};
+inviteMaker=function(name){invitedMakers.add(name);ensureThread(name);
+addMsg(name,'system','You invited '+name+' to your brief (simulated). They can now send you a proposal.');
+if(!makerInvites.some(i=>i.maker===name&&i.status==='New'))makerInvites.unshift({maker:name,brief:briefPosted?$('outtitle').textContent:'Your marriage brief (post it to receive proposals)',status:'New'});
+notify(name+' was invited to your brief (simulated). Open Messenger to talk.','messenger:'+name);renderMakers();updateBadges();
+if(!briefPosted){location.hash='brief';setTimeout(()=>$('f').scrollIntoView({behavior:'smooth'}),80)}};
+messageMaker=function(name){ensureThread(name);const p=proposals.find(x=>x.maker===name);
+if(p&&(p.status==='New'||p.status==='Shortlisted'))p.status='Interviewing';openThread(name)};
+seedMessenger=function(note){if(!chosen)return;ensureThread(chosen);if(note)addMsg(chosen,'system',note)};
+goMessenger=function(note){if(chosen){ensureThread(chosen);if(note)addMsg(chosen,'system',note);openThread(chosen)}
+else{location.hash='messenger';renderMessenger()}};
+function openThread(name){ensureThread(name);activeThread=name;msgThreadOpen=true;conversations[name].unread=0;
+if(location.hash!=='#messenger')location.hash='messenger';renderMessenger();updateBadges();
+setTimeout(()=>{const h=$('messengerheading');if(h)h.focus({preventScroll:true});scrollTo(0,0)},60)}
+function convPreview(c){const last=c.messages[c.messages.length-1];return last?last.text:''}
+function renderConvList(){const box=$('convListBox');if(!box)return;
+const q=msgSearch.trim().toLowerCase();
+const list=Object.values(conversations).filter(c=>(msgShowArchived||!c.archived)&&(!q||(c.name+' '+convPreview(c)).toLowerCase().includes(q)))
+.sort((a,b)=>(b.unread-a.unread)||a.name.localeCompare(b.name));
+box.innerHTML=list.length?list.map(c=>{const m=makerByName(c.name);return '<button class="conv" type="button" data-thread="'+esc(c.name)+'" aria-current="'+(activeThread===c.name)+'"><span class="avatar">'+esc(c.name[0])+'</span><span style="min-width:0"><b><span class="presence '+(c.online?'on':'')+'"></span>'+esc(c.name)+'</b> <span class="muted">'+esc(m.rating||'')+'</span><span class="preview">'+esc(convPreview(c))+'</span></span><span class="when">'+esc(c.lastTime)+'</span>'+(c.unread?'<span class="unread">'+c.unread+'</span>':'')+(c.muted?'<span class="muted">🔕</span>':'')+'</button>'}).join('')
+:'<p class="muted">No conversations match that search.</p>';
+box.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread))}
+function renderThread(){const box=$('threadPaneBox');if(!box)return;const c=ensureThread(activeThread);const m=makerByName(activeThread);
+const isSupport=activeThread==='Halal Link Support';const t=escTotals();
+let h='<div class="msgwrap"><div class="msghead"><button class="btn secondary smallbtn" type="button" id="msgBack">← All chats</button><span class="avatar">'+esc(activeThread[0])+'</span><div class="grow" style="flex:1"><h3>'+esc(activeThread)+' '+esc(m.rating||'')+'</h3><p class="muted" style="margin:0"><span class="presence '+(c.online?'on':'')+'"></span>'+(c.online?'Online':'Away')+' (simulated) · '+esc(m.city)+' · '+esc(m.langs.join(', '))+(isSupport?'':' · invented example')+'</p></div></div>';
+h+='<div style="padding:10px 14px;border-bottom:1px solid var(--line)"><span class="chip">'+(chosen===activeThread?'Hired for your brief':'Proposal / invite thread')+'</span> <span class="chip">Escrow: '+(escrow.funded?money(t.held)+' held · '+money(t.released)+' released':'not funded yet')+'</span> <span class="chip">Wali/family included</span>'
++'<div class="threadtools"><a class="btn secondary smallbtn" href="#proposals">View proposal</a><a class="btn secondary smallbtn" href="#contracts">Contract</a><button class="btn secondary smallbtn" type="button" id="msgArchive">'+(c.archived?'Unarchive':'Archive')+'</button><button class="btn secondary smallbtn" type="button" id="msgMute">'+(c.muted?'Unmute':'Mute')+'</button><button class="btn secondary smallbtn" type="button" id="msgReport">'+(c.reported?'✓ Reported (simulated)':'Report')+'</button><button class="btn secondary smallbtn" type="button" id="msgBlock">'+(c.blocked?'Unblock':'Block')+'</button></div></div>';
+h+='<div class="msglist" id="msglist" aria-live="polite">'+c.messages.map(x=>'<div class="bubble '+(x.from==='customer'?'me':x.from==='system'?'system':'them')+'">'+(x.from==='maker'?'<b>'+esc(activeThread)+'</b><br>':x.from==='customer'?'<b>You</b><br>':'')+esc(x.text)+'<small>'+(x.from==='system'?'Halal Link':'Simulated · just now')+'</small></div>').join('')+'</div>';
+if(c.blocked)h+='<div class="sent" style="margin:12px"><b>Conversation blocked (simulated).</b><p class="muted">This matchmaker cannot message you here. Halal Link support/arbiter can still review the escrow record.</p><button class="btn secondary smallbtn" type="button" id="msgUnblock">Unblock</button></div>';
+else{h+='<div class="msgcomposer"><div class="quick">'+['What is the next step?','Please update my family too.','When is the family meeting?','Thank you, please continue.'].map(q=>'<button type="button" data-quick="'+esc(q)+'">'+esc(q)+'</button>').join('')
++'<button type="button" id="msgAttach">📎 Attach (simulated)</button><button type="button" id="msgVoice">🎙 Voice note (simulated)</button></div>';
+h+='<form id="msgform"><label>Message '+esc(activeThread)+'<span class="msgrow"><textarea id="msgtext" rows="2" placeholder="Write respectfully. Do not share phone, email or payment links.">'+esc(c.draft)+'</textarea><button class="btn" type="submit">Send</button></span></label><p id="msgerror" class="error" role="alert"></p></form>';
+h+='<p class="muted">Guarded chat: wali/family included, contact details stay hidden until both sides say yes, and all payment stays in escrow. Demo messages are not sent or stored.</p></div>'}
+h+='</div>';box.innerHTML=h;
+const list=$('msglist');if(list)list.scrollTop=list.scrollHeight;
+$('msgBack').onclick=()=>{msgThreadOpen=false;renderMessenger()};
+$('msgArchive').onclick=()=>{c.archived=!c.archived;renderMessenger();updateBadges()};
+$('msgMute').onclick=()=>{c.muted=!c.muted;renderThread();renderConvList()};
+$('msgReport').onclick=()=>{c.reported=true;addMsg(activeThread,'system','Report sent to Halal Link (simulated). Support/arbiter can review this guarded conversation.');renderThread();renderConvList()};
+$('msgBlock').onclick=()=>{c.blocked=!c.blocked;renderThread();renderConvList()};
+const unb=$('msgUnblock');if(unb)unb.onclick=()=>{c.blocked=false;renderThread()};
+box.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const tx=$('msgtext');if(tx){tx.value=b.dataset.quick;c.draft=tx.value;tx.focus()}});
+const att=$('msgAttach');if(att)att.onclick=()=>{addMsg(activeThread,'customer','📎 Family introduction notes (simulated attachment — no real file uploaded)');renderThread();renderConvList()};
+const voi=$('msgVoice');if(voi)voi.onclick=()=>{addMsg(activeThread,'customer','🎙 Voice note 0:12 (simulated — nothing recorded)');renderThread();renderConvList()};
+const form=$('msgform');if(form)form.onsubmit=e=>{e.preventDefault();const tx=$('msgtext'),text=tx.value.trim(),err=$('msgerror');
+if(!text){err.textContent='Please write a message first.';return}
+if(/(\+?\d[\d\s-]{7,}\d|[^\s]+@[^\s]+\.[^\s]+|whatsapp|telegram|instagram|snapchat|pay outside|bank transfer|payment link)/i.test(text)){err.textContent='For safety, do not share phone, email, social accounts or outside-payment details in Messenger. Keep contact and payment inside Halal Link.';return}
+const threadName=activeThread;addMsg(threadName,'customer',text);conversations[threadName].draft='';renderThread();renderConvList();
+setTimeout(()=>{const cc=conversations[threadName];if(!cc||cc.blocked)return;
+addMsg(threadName,'maker',threadName==='Halal Link Support'?'Thank you — support received your message (simulated). If this is about a milestone, the arbiter will hear both sides and review the evidence.':'Thank you — received. I will reply here with the next step and include your wali/family in the update. (Simulated reply)');
+if(!cc.muted)notify(threadName+' replied in Messenger (simulated).','messenger:'+threadName);
+if(location.hash==='#messenger'){renderThread();renderConvList()}updateBadges()},900)};
+const mt=$('msgtext');if(mt)mt.oninput=()=>c.draft=mt.value}
+renderMessenger=function(){const box=$('messengerbox');if(!box)return;seedConversations();
+box.innerHTML='<div class="msggrid'+(msgThreadOpen?' threadopen':'')+'" id="msgGrid"><div class="convlist"><h3 style="margin-top:0">Conversations</h3>'
++'<label>Search conversations<input id="msgSearchInput" type="search" placeholder="Search by name or message…" value="'+esc(msgSearch)+'"></label>'
++'<label class="check"><input type="checkbox" id="msgShowArchived" '+(msgShowArchived?'checked':'')+'><span>Show archived</span></label>'
++'<div id="convListBox"></div><p class="muted">Demo inbox — example conversations are labelled. Real conversations start after a proposal or invite, and Messenger is always here.</p></div>'
++'<div class="threadpane" id="threadPaneBox"></div></div>';
+renderConvList();renderThread();updateBadges();
+const si=$('msgSearchInput');si.oninput=()=>{msgSearch=si.value;renderConvList()};
+$('msgShowArchived').onchange=e=>{msgShowArchived=e.target.checked;renderConvList()}};
+function setViewMode(mode){viewMode=mode;
+$('viewCustomerBtn').setAttribute('aria-pressed',mode==='customer');
+$('viewMakerBtn').setAttribute('aria-pressed',mode==='maker');
+location.hash='proposals';renderProposals();scrollTo(0,0)}
+function renderMakerWorkspace(){const briefs=$('makerBriefs');if(!briefs)return;
+const allBriefs=briefPosted?[{title:$('outtitle').textContent+' (your posted brief)',city:$('city').value,langs:$('lang').value,budget:currentBudget,timeline:currentTimeline,summary:$('values').value},...openBriefs]:openBriefs;
+briefs.innerHTML=allBriefs.map((b,i)=>'<div class="makerbrief"><h4 style="margin:0 0 6px">'+esc(b.title)+'</h4><p class="muted">📍 '+esc(b.city)+' · 🗣 '+esc(b.langs)+' · 💰 '+esc(b.budget)+' into escrow · 🗓 '+esc(b.timeline)+'</p><p>'+esc(b.summary)+'</p><button class="btn smallbtn" type="button" data-send-for="'+i+'">Send proposal for this brief</button></div>').join('');
+briefs.querySelectorAll('[data-send-for]').forEach(btn=>btn.onclick=()=>{$('mpBrief').value=btn.dataset.sendFor;$('makerProposalForm').scrollIntoView({behavior:'smooth'});$('mpCover').focus({preventScroll:true})});
+const mp=$('mpMaker');if(mp&&!mp.options.length)mp.innerHTML=makers.map(m=>'<option>'+esc(m.name)+'</option>').join('');
+const mb=$('mpBrief');if(mb)mb.innerHTML=allBriefs.map((b,i)=>'<option value="'+i+'">'+esc(b.title)+'</option>').join('');
+const mine=$('myProposals');
+mine.innerHTML=sentByMe.length?sentByMe.map(p=>'<div class="proposal"><h4>'+esc(p.maker)+' → '+esc(p.briefTitle||'Customer brief')+'</h4><p><span class="propstatus">'+esc(p.status)+'</span> '+esc(p.budget)+' · '+esc(p.timeline)+' · sent '+esc(p.created)+'</p><p>“'+esc(p.cover)+'”</p><div class="actions"><button class="btn secondary smallbtn" type="button" data-my-msg="'+esc(p.maker)+'">💬 Messenger</button><button class="btn secondary smallbtn" type="button" id="seeAsCustomer">See it as customer</button></div></div>').join('')
+:'<p class="muted">No proposals sent yet in this demo session. Choose an open brief above and send your first proposal.</p>';
+mine.querySelectorAll('[data-my-msg]').forEach(b=>b.onclick=()=>openThread(b.dataset.myMsg));
+const sac=$('seeAsCustomer');if(sac)sac.onclick=()=>setViewMode('customer');
+const inv=$('makerInvites');
+inv.innerHTML=makerInvites.length?makerInvites.map((x,i)=>'<div class="proposal"><h4>Invite for '+esc(x.maker)+'</h4><p>'+esc(x.brief)+'</p><p><span class="propstatus">'+esc(x.status)+'</span></p><div class="actions"><button class="btn smallbtn" type="button" data-accept-invite="'+i+'" '+(x.status!=='New'?'disabled':'')+'>Accept &amp; send proposal</button><button class="btn secondary smallbtn" type="button" data-invite-msg="'+esc(x.maker)+'">💬 Message customer</button></div></div>').join('')
+:'<p class="muted">No invites yet.</p>';
+inv.querySelectorAll('[data-accept-invite]').forEach(b=>b.onclick=()=>{const x=makerInvites[+b.dataset.acceptInvite];x.status='Accepted';
+const m=makerByName(x.maker);const p=makeProposal(m,{source:'invite',briefTitle:x.brief});proposals.unshift(p);sentByMe.unshift(p);
+ensureThread(x.maker);addMsg(x.maker,'maker',p.cover);addMsg(x.maker,'system',x.maker+' accepted your invite and sent a proposal (simulated).');
+notify(x.maker+' accepted your invite and sent a proposal (simulated).','proposals');renderMakerWorkspace();updateBadges()});
+inv.querySelectorAll('[data-invite-msg]').forEach(b=>b.onclick=()=>openThread(b.dataset.inviteMsg))}
+$('viewCustomerBtn').onclick=()=>setViewMode('customer');
+$('viewMakerBtn').onclick=()=>setViewMode('maker');
+$('backToCustomer').onclick=()=>setViewMode('customer');
+$('makerProposalForm').addEventListener('submit',e=>{e.preventDefault();
+const m=makerByName($('mpMaker').value);const briefTitle=$('mpBrief').selectedOptions[0]?$('mpBrief').selectedOptions[0].textContent:'Customer brief';
+const p=makeProposal(m,{budget:$('mpBudget').value,timeline:$('mpTimeline').value,cover:$('mpCover').value.trim(),questions:$('mpQuestions').value.trim(),source:'matchmaker-view',briefTitle});
+proposals.unshift(p);sentByMe.unshift(p);ensureThread(m.name);
+addMsg(m.name,'maker',p.cover);addMsg(m.name,'system',m.name+' sent a proposal for “'+briefTitle+'” — '+p.budget+', '+p.timeline+' (simulated).');
+notify('New proposal from '+m.name+' for your brief (simulated).','proposals');
+$('makerConfirm').innerHTML='<div class="arrival"><b>✓ Proposal sent to the customer (simulated).</b><p style="margin:6px 0">It now appears in the customer Proposals inbox, in Messenger with '+esc(m.name)+', and in notifications.</p><div class="actions"><button class="btn smallbtn" type="button" id="confirmCustomer">See it as customer</button><button class="btn secondary smallbtn" type="button" id="confirmMsg">Open Messenger</button></div></div>';
+$('confirmCustomer').onclick=()=>setViewMode('customer');
+$('confirmMsg').onclick=()=>openThread(m.name);
+renderMakerWorkspace();updateBadges();
+setTimeout(()=>$('makerConfirm').scrollIntoView({behavior:'smooth'}),60)});
+$('f').addEventListener('submit',()=>{
+const found=foundMakers||[];
+proposals=found.map((m,i)=>makeProposal(m,{created:i===0?'Just now':(i*2+1)+' hours ago'}));
+shortlisted.clear();propFilter='All';
+proposals.forEach(p=>{ensureThread(p.maker);addMsg(p.maker,'maker',p.cover);
+addMsg(p.maker,'system',p.maker+' sent a proposal for your brief — '+p.budget+', '+p.timeline+' (simulated).')});
+arrivalMsg=proposals.length?proposals.length+' new proposal'+(proposals.length===1?'':'s')+' arrived for your brief':'No example matchmaker shares your brief languages yet — edit languages to English, Russian or Turkish to try the demo.';
+if(proposals.length)notify(arrivalMsg+' (simulated).','proposals');
+const a=$('act-proposals');if(a)a.textContent=proposals.length;
+const tabBtn=document.querySelector('[data-tab=proposals]');if(tabBtn)tabBtn.textContent='Proposals ('+proposals.length+')';
+renderBriefProposals();renderProposals();updateBadges();
+setTimeout(()=>{const extra=makers.find(m=>!proposals.some(p=>p.maker===m.name)&&m.langs.some(l=>($('lang').value||'').toLowerCase().includes(l.toLowerCase())));
+if(extra&&briefPosted&&!chosen){const p=makeProposal(extra,{created:'Just now'});proposals.unshift(p);ensureThread(extra.name);
+addMsg(extra.name,'maker',p.cover);arrivalMsg=proposals.length+' proposals for your brief — newest from '+extra.name;
+notify('Another proposal arrived from '+extra.name+' (simulated).','proposals');
+if(a)a.textContent=proposals.length;if(tabBtn)tabBtn.textContent='Proposals ('+proposals.length+')';
+renderBriefProposals();if(location.hash==='#proposals')renderProposals();updateBadges()}},6000)});
+document.addEventListener('click',e=>{
+if(e.target.closest('[data-mile-dispute]')&&chosen)setTimeout(()=>addMsg(chosen,'system','Arbiter case opened (simulated). That milestone money is frozen in escrow while the Halal Link arbiter hears both sides.'),80);
+if(e.target.closest('[data-mile-decide]')&&chosen)setTimeout(()=>addMsg(chosen,'system','Arbiter decision issued (simulated). Reason given to both sides in Escrow & milestones.'),80);
+if(e.target.closest('#useescmaker'))setTimeout(()=>{if(chosen){ensureThread(chosen);proposals.forEach(p=>{if(p.maker===chosen)p.status='Hired'});addMsg(chosen,'system','You chose '+chosen+' for your brief (simulated). Agree milestones, then fund escrow.');updateBadges()}},80)});
+seedConversations();seedProposals();renderProposals();renderMessenger();renderMakerWorkspace();renderNotifs();updateBadges();
+
 </script>
 </body>
 </html>
